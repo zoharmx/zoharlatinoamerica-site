@@ -978,3 +978,66 @@ Medición en iframe de 390 px: scrollWidth 375, sin desborde. Deploy:
    cuando se pueda (guion listo).
 4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá y Jayé Sará.
 5. Toldot 5787 (14 nov, 4 de Kislev): pedirla **a principios de semana**.
+
+## Toldot 5787 — entregada el 13 nov 2026 (3 de Kislev), víspera del Shabat
+
+Shabat 14 nov = 4 de Kislev, primer Shabat del mes, luna creciente. Pedida y
+publicada el viernes (velas 17:35 en Monterrey). Título: «la voz y las manos»
+(Bereshit 27:22). Eje: lo que no se puede disfrazar — la voz como manera de
+pedir (Rashi 27:22), los pozos que se vuelven a cavar, la ceguera de Yitzjak
+como su grado (Zohar, Toldot 15:120).
+
+**Verificado antes de escribir, sin citas de memoria:**
+- Hebcal (geonameid 3995465): Bereshit 25:19–28:9; haftará Malají 1:1–2:7,
+  sin variante sefaradí. Velas 17:35, Havdalá 18:29. Vayetzé = 11 de Kislev,
+  y ahí Hebcal **sí** da dos haftarot (Hoshea 12:13–14:10 / 11:7–12:12).
+- `gran_ciclo_hebreo.db` (leído): ciclo 305, 11/19, bisiesto de 385;
+  4 de Kislev creciente; ♐ Késhet.
+- **Dato «sólo aquí» (1):** Toldot = Bereshit + 35 días, sólo en 29 Marjeshván
+  (1.915, RH jueves), 2 Kislev (1.681: 991 lunes + 690 martes), 3 (693,
+  lunes), 4 (1.108, Shabat con Marjeshván de 30) o 5 (607, Shabat). El 1 de
+  Kislev cae en Shabat **0/6.004** (y el 30 de Marjeshván tampoco): Toldot
+  nunca es Rosh Jódesh. En los 1.915 del 29 es víspera → *Majar Jódesh*;
+  Malají se lee en **4.089/6.004**, los mismos años en que Jayé Sará bendice
+  Kislev.
+- **Dato (2), proyección declarada:** Yitzjak AM 2048→2228 (65.735 días,
+  2.226 lunas). La espera 2088→2108 = 7.325 días, 248 lunas: el **máximo** de
+  las 5.984 ventanas de 20 años (7.292–7.325). Bendición AM 2171 (Yitzjak 123,
+  Rashi 27:2; Yaakov 63, Rashi 28:9) → muerte 2228: 57 años = 3 ciclos, 705
+  lunas, 20.818 días; ambos años en 5/19. Todas las ventanas de 57 años
+  (5.947) tienen 705 lunas.
+- Sefaria (hebreo + inglés): Bereshit 25:19–34, 26:1–5, 26:12–22, 26:34–35,
+  27:1–4, 27:15–16, 27:18–41, 28:1–11, 35:28; Rashi sobre Bereshit 25:19–34,
+  26:12–35, 27:1–40, 28:5, 28:9–11; Bereshit Rabá 63:10, 65:16, 65:20;
+  Zohar, Toldot 14:106, 14:111, 15:118–120, 16:122, 17:135, 19:144–151 (vía
+  `api/links/`); Bavá Batrá 16b (segmentos 11–13); Meguilá 17a (segmentos
+  3–6); Malají 1:1–2:7; Shmuel I 20:18.
+
+**Notas de fuentes:**
+- Las citas del Zohar se tradujeron **del arameo**, no de la versión inglesa
+  de Sefaria (que resume).
+- *Avnimos HaGardí* (Bereshit Rabá 65:20): Sefaria traduce «the weaver»;
+  otros lo identifican con Enómao de Gadara. Se dejó el nombre sin traducir.
+- Rashi 27:27 remite a Taanit 29b para el campo de manzanos; **no localicé el
+  segmento en Sefaria** (29b:8–16 trata de Tishá BeAv), así que la página cita
+  sólo a Rashi y al Zohar, Toldot 17:135. No se cita Taanit.
+- Rashi 27:3 lee *telyejá* como «tu espada»; por eso la página cita el
+  versículo como «tus armas… y tu arco», sin «aljaba».
+- El enlace mazal Késhet ↔ «tu arco» (27:3) es observación nuestra, no cita.
+- «Según la costumbre extendida» para *Majar Jódesh*: es la práctica general,
+  no se verificó rito por rito.
+
+**El motor funcionó sin tocarlo:** diff de los 5 archivos leído (archivo,
+banda de Jayé Sará, vercel.json, ensayo, sitemap). `/acerca/` a mano.
+**Incidencia de entorno:** la herramienta Bash dejó de arrancar a media sesión
+(«bash.exe not found»); el script se corrió desde PowerShell con
+`C:\Program Files\Git\usr\bin\bash.exe` y ese directorio al frente del PATH.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Toldot (doctrina y fuentes).
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/toldot-5787/`.
+3. Newsletter **hoy antes de velas** (o el domingo, con «leímos»); video
+   cuando se pueda (guion listo).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará y Toldot.
+5. Vayetzé 5787 (21 nov, 11 de Kislev): pedirla **a principios de semana**.
