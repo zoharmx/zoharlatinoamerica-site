@@ -1041,3 +1041,60 @@ banda de Jayé Sará, vercel.json, ensayo, sitemap). `/acerca/` a mano.
    cuando se pueda (guion listo).
 4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará y Toldot.
 5. Vayetzé 5787 (21 nov, 11 de Kislev): pedirla **a principios de semana**.
+
+## Vayetzé 5787 — entregada el 20 nov 2026 (10 de Kislev), víspera del Shabat
+
+**Se pidió el mismo viernes** («ya vamos tarde»); publicada antes de velas
+(17:32). La lección de Reé sigue en pie: pedirla el lunes o martes.
+
+`/parasha/vayetze-5787/` — «Vayetzé: la piedra y la escalera», ~2.900
+palabras. Secciones: «Y salió Yaakov», «Y llegó al lugar», La escalera, «Y yo
+no lo sabía», «Como unos pocos días», Las señales, Veinte años, recuadro del
+Gran Ciclo, las dos haftarot de Hoshea, avance de Vayishlaj.
+
+**Verificado:**
+- Hebcal (geonameid 3995465): Vayetzei 21 nov = 11 Kislev 5787; Gen
+  28:10–32:3; haftará Hoshea 12:13–14:10, sefaradí 11:7–12:12; velas 17:32,
+  Havdalá 18:27. Vayishlaj 28 nov = 18 Kislev, Gen 32:4–36:43, Ovadia 1:1–21.
+- gran_ciclo_hebreo.db (sólo lectura): 21 nov 2026 = Shabat 11 Kislev 5787,
+  ciclo 305, 11/19, 385 días, gibosa creciente, ♐ Késhet. Vayetzé cae 6 Kislev
+  599 · 7 → 1.316 · 9 → 1.681 · 10 → 693 · 11 → 1.108 · 12 → 607; nunca el 8.
+  AM 2185→2205: 7.324 días, 248 lunas; 2185 = 19/19 del ciclo #115, 2205 =
+  1/19 del #117 → ciclo #116 completo. AM 2185→2192: 2.569 días = 367 semanas,
+  87 lunas (ventanas de 7 años: 2.538–2.571). AM 2192→2199: 2.539 días;
+  2199→2205: 2.216 días. Cronología: Rashi sobre Bereshit 28:9 (63 + 14).
+- Sefaria API v3, hebreo y no sólo inglés: Rashi sobre Bereshit 28:9–12,
+  28:16–17, 29:11, 29:17, 29:25, 29:34–35, 30:1–2, 30:22, 30:25, 31:7, 32:2–3;
+  Bereshit 28:12–17, 28:20–22, 29:20, 29:35, 31:40–41, 32:1–3; Hoshea 11:8–9,
+  12:4–5, 12:13–14, 14:2–3, 14:10; Zohar, Vayetzé 1:1, 1:2, 7:42, 10:66–67,
+  17:140 (vía `api/links`).
+
+**Notas de fuentes:**
+- Zohar traducido del arameo. Vayetzé 7:42 (rey y reina, lecho de piedras)
+  se citó sólo en su sentido literal; 10:66–67 (lectura sobre el pacto) no se
+  usó.
+- Rashi 29:17 cita en hebreo Bavá Batrá 123a; el inglés de Sefaria pone
+  Bereshit Rabá 70:16. Se citó Bavá Batrá.
+- Bereshit Rabá 68:6 y 68:12 son las referencias que da el inglés de Sefaria
+  para Rashi 28:10 y 28:12; el hebreo de Rashi no las nombra.
+- Corrección propia antes de publicar: «¿acaso así hizo tu padre con tu
+  madre?» (Rashi 30:1) es Rajel hablando a Yaakov, no una pregunta de los
+  sabios; la respuesta de Yaakov es Rashi 30:2.
+- «Avraham de mañana, Yitzjak de tarde» viene de Berajot 26b; Rashi 28:11
+  sólo menciona Arvit.
+
+**Entorno:** los ayudantes del scratchpad de la sesión anterior ya no
+estaban. Sefaria devolvió **403 a Python con User-Agent «Mozilla/5.0»**; con
+un User-Agent genérico propio funciona (curl también). El motor
+`nueva-parasha.sh` funcionó sin tocarlo (diff de 5 ficheros leído); `/acerca/`
+a mano.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Vayetzé (y de Toldot, si quedó pendiente).
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/vayetze-5787/`.
+3. Newsletter **hoy antes de velas** (o el domingo, con «leímos»); video
+   cuando se pueda (guion listo).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot y
+   Vayetzé.
+5. Vayishlaj 5787 (28 nov, 18 de Kislev): pedirla **el lunes 23**.
