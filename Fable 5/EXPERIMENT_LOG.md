@@ -1098,3 +1098,62 @@ a mano.
 4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot y
    Vayetzé.
 5. Vayishlaj 5787 (28 nov, 18 de Kislev): pedirla **el lunes 23**.
+
+## Vayishlaj 5787 — entregada el 27 nov 2026 (17 de Kislev), víspera del Shabat
+
+**Se pidió el mismo viernes** («desarrolla y publica la parasha de la semana»);
+publicada antes de velas (17:31). Tercera semana seguida pedida la víspera.
+
+`/parasha/vayishlach-5787/` — «Vayishlaj: el sol que salió para él», ~3.500
+palabras de comentario. Secciones: «Y envió Yaakov mensajeros», «Y temió
+Yaakov», «Y quedó Yaakov solo», «Déjame, que sube el alba», «Y le salió el
+sol», Cara a cara, «Y llegó Yaakov entero» (con Shejem, breve), Bet El otra
+vez, Rajel en el camino (+ Yitzjak y los reyes de Edom), recuadro del Gran
+Ciclo, haftará de Ovadia, avance de Vayeshev/Janucá.
+
+**Verificado:**
+- Hebcal (geonameid 3995465): Vayishlach 28 nov = 18 Kislev 5787; Gen
+  32:4–36:43; haftará Ovadia 1:1–21 (misma en diáspora e Israel, sin variante
+  sefaradí); velas 17:31, Havdalá 18:26. Vayeshev 5 dic = 25 Kislev, Janucá I
+  en Shabat; Gen 37:1–40:23 + Núm 7:1–17; haftará Zejariá 2:14–4:7.
+- gran_ciclo_hebreo.db (sólo lectura): 28 nov 2026 = Shabat 18 Kislev 5787,
+  ciclo 305, 11/19, 385 días, gibosa menguante, ♐ Késhet. Vayishlaj (Shabat en
+  13–19 Kislev, uno por año en los 6.004): 13 → 599 · 14 → 1.316 · 16 → 1.681
+  · 17 → 693 · 18 → 1.108 · 19 → 607; nunca el 15. 25 Kislev por día: lunes
+  1.681, miércoles 1.316, Shabat 1.108, domingo 693, viernes 607, jueves 599,
+  martes 0. 18 Kislev en Shabat: todos con RH en Shabat, 825 de 355 días + 283
+  de 385. Janucá I en Shabat: 5770 (12 dic 2009), 5787 (5 dic 2026), 5788 (25
+  dic 2027), 5791, 5794. AM 2205: ciclo 117, 1/19, 355 días, RH Shabat, 18
+  Kislev Shabat. AM 2228: ciclo 118, 5/19.
+- Sefaria API v3, hebreo: Rashi sobre Bereshit 32:4, 5, 8, 9, 11, 25, 27, 29,
+  32, 33; 33:4, 9, 10, 11, 17, 18; 35:8, 18, 29; 48:7; Rashi sobre Ovadia 1:1 y
+  1:20; Bereshit 32:4–13, 32:23–33, 33:1–11, 33:18, 34:30–31, 35:1, 35:9–20,
+  35:14, 35:27–29, 36:31–39, 49:5–7; Yirmiyahu 31:14–16; Tehilim 91:11; Malají
+  3:20; Melajim I 18:4; Hoshea 12:4–5; Ovadia 1:1–4, 1:15–21; Julín 91a:22–23,
+  91b:13; Shabat 33b:10; Sanhedrín 39b:12–16; Targum Yonatán sobre Ovadia 1:20;
+  Zohar, Vayishlaj 1:1–3 y 1:10–12 (vía `api/links`); SA OJ 679:1.
+
+**Notas de fuentes:**
+- Rashi 32:32 (el sol que devuelve las horas): el inglés de Sefaria remite a
+  Sanhedrín; el hebreo de Rashi no nombra tratado. Se citó sólo Rashi.
+- Rashi 33:10: el inglés pone Sotá 41b; el hebreo no lo nombra. No se citó.
+- Rashi sobre Ovadia 1:1: el hebreo no nombra Sanhedrín 39b; se cotejó la
+  Guemará directamente (39b:12–16) y se citaron las dos.
+- Los reyes de Edom en la Idra y el Arí se citaron como **referencia general**
+  (sin pasaje cotejado); en la guía queda la advertencia.
+- «Zohar, Vayishlaj 1:11» (blanco y rojo) sólo en la guía de miembros.
+
+**Corrección de paso:** en `/acerca/` Vayetzé había quedado debajo de Toldot en
+la lista «de la más reciente a la primera»; corregido con la entrada nueva.
+`nueva-parasha.sh` no toca `/acerca/`; sigue siendo paso manual.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Vayishlaj (y de Vayetzé, si quedó pendiente).
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/vayishlach-5787/`.
+3. Newsletter **hoy antes de velas** (o el domingo, con «leímos»); video
+   cuando se pueda (guion listo).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot,
+   Vayetzé y Vayishlaj.
+5. Vayeshev 5787 (5 dic, 25 de Kislev, Janucá I en Shabat): pedirla **el lunes
+   30 de noviembre**.
