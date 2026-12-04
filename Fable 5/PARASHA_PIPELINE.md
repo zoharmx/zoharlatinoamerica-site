@@ -48,6 +48,13 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
 5. **Enviar la guía a los miembros** (correo a la lista de suscriptores de
    Stripe: Dashboard → Clientes → filtrar suscripción activa).
 
+## Comentarios públicos (desde Vayeshev 5787)
+Cada página de parashá termina con la sección de comentarios (`/assets/comentarios.js`,
+backend `api.zoharlatinoamerica.site/comentarios/<slug>`). `nueva-parasha.sh` la clona
+sola: el slug se toma de la URL. Parte del checkpoint semanal del humano: revisar los
+comentarios nuevos (comando de moderación en el CLAUDE.md del repo padre) y, si hay
+preguntas buenas, responderlas en la entrega siguiente o en la guía.
+
 ## Reglas editoriales fijas
 - Toda afirmación con fuente: Tanaj (libro cap:vers), Rashi/Sifrei/Midrash,
   Zohar (sección; folio solo si está verificado), Talmud (tratado y folio).
