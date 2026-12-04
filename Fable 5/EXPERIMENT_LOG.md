@@ -1157,3 +1157,77 @@ la lista «de la más reciente a la primera»; corregido con la entrada nueva.
    Vayetzé y Vayishlaj.
 5. Vayeshev 5787 (5 dic, 25 de Kislev, Janucá I en Shabat): pedirla **el lunes
    30 de noviembre**.
+
+## Vayeshev 5787 — entregada el 3 dic 2026 (22 de Kislev), dos días antes del Shabat
+
+**Se pidió el jueves 3** («procede con el despliegue completo y detallado de la
+parasha de la semana»), tres días después de lo previsto (lunes 30), pero dos
+días antes del Shabat: es la primera entrega en cuatro semanas que no sale la
+víspera.
+
+`/parasha/vayeshev-5787/` — «Vayeshev: la chispa y el pozo», ~4.000 palabras
+de comentario. Secciones: «Y se asentó Yaakov», «Éstas son las generaciones de
+Yaakov: Yosef», La túnica, El sol, la luna y once estrellas, «A mis hermanos
+busco», El pozo vacío, «Reconoce, por favor», Yehudá y Tamar (sobrio), «Y fue
+el Eterno con Yosef», Los sueños ajenos, Janucá: la chispa en el umbral,
+recuadro del Gran Ciclo, haftará de Zejariá, avance de Miketz.
+
+**Verificado:**
+- Hebcal (geonameid 3995465): Vayeshev 5 dic = 25 Kislev 5787, Janucá I;
+  Gen 37:1–40:23; maftir Núm 7:1–17; haftará Zejariá 2:14–4:7; velas viernes 4
+  a las 17:32 (Janucá: 1 vela, misma hora), Havdalá 18:27. Mevarjim Tevet:
+  molad miércoles 11:11 y 4 jalakim; Rosh Jódesh jue 10 y vie 11 dic. Miketz
+  12 dic = 2 Tevet, Janucá VIII; Gen 41:1–44:17 + Núm 7:54–8:4; haftará
+  I Melajim 7:40–50.
+- gran_ciclo_hebreo.db (sólo lectura): 5 dic 2026 = Shabat 25 Kislev 5787,
+  ciclo 305, 11/19, bisiesto, 🌘 menguante, ♐ Késhet. Kislev de 30 días en
+  4.472 años, de 29 en 1.532. Vayeshev (Shabat en 20–26 Kislev, uno por año):
+  20 → 599 · 21 → 1.316 · 23 → 1.681 · 24 → 693 · 25 → 1.108 · 26 → 607; nunca
+  el 22. **Vayeshev en Janucá (25 o 26) = 1.715 años, conjunto idéntico al de
+  RH en Shabat** (comparado año por año). Shabatot dentro de Janucá: 1 en
+  4.896 años, 2 en 1.108. Intervalos entre años con dos: 1 (167), 3 (540),
+  4 (113), 7 (45), 10 (46), 13 (84), 14 (20), 17 (77), 20 (15); 5770→5787 =
+  17. Miketz: 27 Kislev 599 · 28 → 1.316 · 30 → 1.681 · 2 Tevet → 1.801 (en
+  Janucá) · 4 Tevet → 607 (fuera de Janucá). Shabat Rosh Jódesh en Janucá
+  sólo el 30 de Kislev (1.681); 1 y 3 de Tevet en Shabat: 0/6.004.
+  Proyección (cronología de Rashi): 2108 (111, 18/19) · 2199 (116, 14/19,
+  bisiesto) · 2216 (117, 12/19) · 2238 (118, 15/19) · 2255 (119, 13/19).
+  jdn_inicio: 2199→2216 = 6.232 días, 2238→2255 = 6.202, 2216→2238 = 8.031.
+- Sefaria API v3, hebreo/arameo: Rashi sobre Bereshit 37:1, 2, 3, 4, 10, 11,
+  14, 15, 17, 24, 25, 34, 35; 38:1, 25, 26, 29; 39:1, 11; 40:23; 41:45;
+  Bereshit 37:2–4, 9–11, 15–17, 26–27, 32–33; 38:25–26; 39:2–3, 9; 40:8, 14,
+  23; 41:46; 47:9, 28; Rut 4:18–22; Tehilim 34:20; Zejariá 2:14, 3:2, 4:2–3,
+  4:6–7; I Melajim 7:49; Shabat 10b:7, 21b:9–12, 22a:1–6, 23b:3–4; Meguilá
+  17a:6; Sotá 10b:6–7; Berajot 55a:16; Zohar, Vayeshev 1:1, 2:21, 2:24, 6:79,
+  13:1, 13:8 (vía `api/links` + búsqueda en la sección); SA OJ 671:7, 672:2,
+  679:1, 684:1–3.
+
+**Notas de fuentes:**
+- **Shabat 21b–22a como eje:** la respuesta a «¿mai Janucá?» va seguida de la
+  mishná del camello cargado de lino (la imagen de Rashi sobre 37:1), y la ley
+  de la vela a más de 20 codos va seguida del pozo vacío (Rashi sobre 37:24).
+  Las dos adyacencias se leyeron en el texto, no se infirieron.
+- El Zohar Vayeshev 1:1 pone «(תהלים לה)» para «רבות רעות צדיק»; el versículo
+  es Tehilim 34:20 en la numeración estándar. Se citó 34:20.
+- Rashi 37:2 y 37:35: el inglés de Sefaria da Bereshit Rabá 84:5–6 y 84:20.
+  Se citó «Bereshit Rabá 84» y «84:20».
+- Rashi 37:10: el hebreo dice «רבותינו למדו»; se cotejó Berajot 55a
+  directamente (Rabí Shimón bar Yojái) y sólo va en la guía.
+- Yosef = Yesod: doctrina general de la escuela, presentada como tal.
+- La coincidencia «17 años sin dos Shabatot de Janucá / Yosef de 17» va marcada
+  explícitamente como coincidencia del calendario.
+
+**Primer intento de cálculo perdido:** la primera consulta en segundo plano
+sobre la base terminó sin salida (el proceso no apareció). Se relanzó en primer
+plano con `python -u` y un solo `SELECT` de Kislev/Tevet (352.704 filas, 3 s).
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Vayeshev (y de Vayishlaj, si quedó pendiente).
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/vayeshev-5787/`.
+3. Newsletter **jueves 3 o viernes 4 antes de velas** (o el domingo 6, con
+   «leímos»); video cuando se pueda, cualquier día de Janucá (guion listo).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot,
+   Vayetzé, Vayishlaj y Vayeshev.
+5. Miketz 5787 (12 dic, 2 de Tevet, Janucá VIII en Shabat): pedirla **el lunes
+   7 de diciembre**.
