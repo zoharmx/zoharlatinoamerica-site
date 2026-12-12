@@ -1231,3 +1231,62 @@ plano con `python -u` y un solo `SELECT` de Kislev/Tevet (352.704 filas, 3 s).
    Vayetzé, Vayishlaj y Vayeshev.
 5. Miketz 5787 (12 dic, 2 de Tevet, Janucá VIII en Shabat): pedirla **el lunes
    7 de diciembre**.
+
+## Miketz 5787 — entregada el 11 dic 2026 (1 de Tevet), víspera del Shabat
+
+**Se pidió el viernes 11** («prepara y publica la parasha»), cuatro días después
+de lo previsto (lunes 7). Publicada la misma víspera, antes de velas.
+
+`/parasha/miketz-5787/` — «Miketz: el fin del olvido». Secciones: «Al cabo de
+dos años», El río, «No había quien los interpretara para el faraón», «Lo
+sacaron deprisa del pozo», «No yo», «Me hizo olvidar», «¿Por qué se miran?»,
+«Y Yosef los reconoció, y ellos no lo reconocieron», «Que el Dios Shadai les
+dé misericordia», La copa, Zot Janucá: la octava luz, recuadro del Gran Ciclo,
+haftará de las lámparas de Shlomó, avance de Vayigash.
+
+**Verificado:**
+- Hebcal (geonameid 3995465): Miketz 12 dic = 2 Tevet 5787, Janucá VIII;
+  Gen 41:1–44:17; maftir Núm 7:54–8:4; haftará I Melajim 7:40–50; velas
+  viernes 11 a las 17:33 (Janucá: 8 velas, misma hora), Havdalá 18:29.
+  Vayigash 19 dic = 9 Tevet, Gen 44:18–47:27, haftará Yejezkel 37:15–28;
+  10 de Tevet domingo 20.
+- gran_ciclo_hebreo.db (sólo lectura): 12 dic 2026 = Shabat 2 Tevet 5787,
+  ciclo 305, 11/19, bisiesto, 🌒 creciente, mazal ♑ Gdí; 30 Kislev 5787 y
+  5788 en jueves (Kislev de 30). Miketz (Shabat siguiente a Vayeshev):
+  27 Kislev 599 · 28 → 1.316 · 30 → 1.681 · 2 Tevet → 1.801 (1.108 día VIII
+  con Kislev de 30, 693 día VII con Kislev de 29) · 4 Tevet → 607 (fuera).
+  **En Janucá 5.397/6.004**; nunca día V (29 Kislev en Shabat: 0). Día VIII
+  cerca: 5770, 5787, 5788, 5791, 5794, 5811. Proyección: AM 2229 (posición 6 del
+  ciclo #118, bisiesto); abundancia 2229→2236 = 2.569 días =
+  367 semanas (bisiestos en posiciones 6, 8, 11); hambre 2236→2243 = 2.569 =
+  367 (14, 17, 19). Iguales al día.
+- Sefaria API v3, hebreo/arameo: Bereshit 41:1, 8, 13, 14, 16, 25, 32, 38,
+  39, 42, 45, 46, 50, 51–52, 55; 42:1, 8, 9, 21–22, 24; 43:14, 30; 44:2, 16;
+  Rashi sobre Bereshit 41:1, 8, 13, 14, 16, 32, 39, 45, 50; 42:1, 8, 21, 24;
+  43:14, 30; 44:16; 47:19; Iyov 28:3; Bamidbar 7:84, 8:2 con Rashi y Ramban;
+  I Melajim 7:40, 48–50; Meguilá 31a; Taanit 11a; Shabat 21b; Berajot 55a,
+  55b; Zohar, Miketz 1:1–9; SA OJ 684.
+
+**Notas de fuentes:**
+- Zohar, Miketz 1:8, «שנתים — דתב דרגא לדרגא דאית ביה זכירה»: el inglés de
+  Sefaria parafrasea («symbolic of the two grades»); se tradujo del arameo:
+  «que el grado volvió al grado en el que hay recuerdo».
+- Zohar, Miketz 1:1 lee el «קץ» de Iyov 28:3 como el lado izquierdo (el
+  acusador), no como un final positivo de la oscuridad; la página lo dice así.
+- Rashi 41:51 no existe en Sefaria (404): los nombres de Menashé y Efraim se
+  citan sólo del versículo.
+- Ramban sobre Bamidbar 8:2: la alusión a los Jashmonaim se leyó en hebreo
+  (cita la Meguilat Starim de Rabenu Nisim); no se infirió del inglés.
+- Rashi 42:24: el hebreo dice «בראשית רבה», el inglés da Tanjuma Yashán para
+  la primera parte; se citó «Bereshit Rabá».
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Miketz (y de Vayeshev, si quedó pendiente).
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/miketz-5787/`.
+3. Newsletter **hoy viernes 11 antes de velas** (o el domingo 13, con
+   «leímos» y sin la línea de las velas); video cuando se pueda (guion listo).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot,
+   Vayetzé, Vayishlaj, Vayeshev y Miketz.
+5. Vayigash 5787 (19 dic, 9 de Tevet; víspera del 10 de Tevet): pedirla **el
+   lunes 14 de diciembre**.
