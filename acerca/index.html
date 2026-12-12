@@ -38,7 +38,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       "url": "https://zoharlatinoamerica.site/acerca/",
       "name": "Acerca de Zohar Latinoamérica",
       "inLanguage": "es",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-12",
       "isPartOf": { "@id": "https://zoharlatinoamerica.site/#sitio" },
       "about": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
       "publisher": { "@id": "https://zoharlatinoamerica.site/#organizacion" }
@@ -130,6 +130,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           "@type": "Question",
           "name": "¿Las herramientas son gratuitas? ¿Guardan mis datos?",
           "acceptedAnswer": { "@type": "Answer", "text": "Son gratuitas y no requieren cuenta. No se guarda la fecha, la hora ni el lugar de nacimiento, ni nombres. Sólo se registra de forma anónima el tipo de consulta, el mes hebreo de nacimiento, el idioma y un identificador aleatorio del navegador. El historial personal queda sólo en el navegador de cada persona." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se pueden comprobar las cifras «sólo aquí» de la parashá?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. La página de metodología explica el universo de 6.004 años (316 ciclos de 19 completos, sin muestreo), las reglas del calendario y cómo se asigna cada parashá. Desde Miketz 5787, cada entrega publica un CSV con una fila por año y un script en Python estándar que recalcula todas las cifras sin la base de datos, porque el calendario hebreo es determinista." }
         },
         {
           "@type": "Question",
@@ -304,6 +309,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>En septiembre de 2026 se escribió desde cero una segunda implementación del calendario y se comparó con la base <strong>fila por fila</strong>, no sólo en totales. Coinciden los 6.004 años: inicio, largo, tipo de año, ciclo y posición en el ciclo. Una prueba de corrección que nadie programó: <strong>el 10 de Tevet no cae en Shabat en ninguno de los 6.004 años</strong> —el calendario lo produce solo—.</p>
     <p>La auditoría encontró y corrigió defectos alrededor del núcleo, nunca en él: la numeración de días julianos, la etiqueta de Rosh Hashaná, los eclipses (ahora calculados con el método de Meeus y validados contra 14 eclipses conocidos: 2,37 solares y 2,40 lunares por año, frente a 2,38 y 2,41 de la NASA), los ayunos que caían en Shabat sin desplazarse y el desplazamiento civil de Yom Haatzmaut.</p>
     <p>En octubre de 2026 se revisaron uno por uno los 70 eventos históricos de la base contra su propio texto, la Escritura y fuentes externas: 24 se movieron al día correcto y 14 se corrigieron en el texto (por ejemplo, la caída de Jerusalén en la Primera Cruzada fue el 23 de Tamuz, no en Tishá BeAv). Antes de 1582 cada fecha muestra también su equivalente en el calendario juliano, que es el que citan los libros de historia.</p>
+    <h3>Reproducible sin la base</h3>
+    <p>Cada parashá trae un recuadro «sólo aquí» con una estadística sobre los 6.004 años. El método está publicado en <a href="/metodologia/">Metodología</a>: por qué el universo son exactamente 316 ciclos de 19 años, las reglas del calendario, cómo se asigna cada parashá y las tres capas de verificación. Desde <a href="/parasha/miketz-5787/">Miketz 5787</a>, cada entrega publica además sus datos (un CSV con una fila por año) y un script en Python estándar que recalcula todas las cifras <strong>sin leer la base</strong>: el calendario hebreo es determinista, así que basta con sus reglas.</p>
     <p class="nota">Toda fecha anterior al calendario fijo de Hillel II es una proyección hacia atrás de sus reglas: se presenta como contraste, no como registro histórico. Los eventos bíblicos usan la cronología tradicional (Éxodo en el año 2448; inicio de la construcción del Templo de Salomón en el 2928) y los posteriores, la datación académica proyectada al calendario; cada texto dice cuál.</p>
   </section>
 
@@ -427,6 +434,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <dd>Porque el mazal hebreo se cuenta por la luna, de Rosh Jódesh a Rosh Jódesh, y el horóscopo occidental por el sol, en fechas fijas. Adar II no tiene mazal.</dd>
       <dt>¿Son gratuitas las herramientas? ¿Guardan mis datos?</dt>
       <dd>Son gratuitas y sin cuenta. No se guardan fechas, horas, lugares ni nombres; sólo un registro anónimo del tipo de consulta, el mes hebreo, el idioma y un identificador aleatorio del navegador.</dd>
+      <dt>¿Se pueden comprobar las cifras «sólo aquí» de la parashá?</dt>
+      <dd>Sí. La <a href="/metodologia/">metodología</a> explica el universo de 6.004 años, las reglas del calendario y cómo se asigna cada parashá. Desde Miketz 5787, cada entrega publica un CSV con una fila por año y un script en Python estándar que recalcula todas las cifras sin la base de datos.</dd>
       <dt>¿Cuáles son los canales oficiales?</dt>
       <dd>Los de la <a href="#canales">lista de arriba</a>. Cualquier otro perfil con el nombre de la escuela no es oficial.</dd>
     </dl>
@@ -435,14 +444,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section id="citar">
     <h2>Cómo citar</h2>
     <p>Para referirse al proyecto: <em>Zohar Latinoamérica, escuela de estudio de Cabalá, calendario hebreo, Torá y tradición sefaradí en español — https://zoharlatinoamerica.site</em>. Para un dato del calendario, enlazar el día en <a href="https://calendario.zoharlatinoamerica.site/">calendario.zoharlatinoamerica.site</a>; para una parashá, su URL permanente.</p>
-    <p class="nota">Existe un resumen de esta página en formato Markdown para modelos de lenguaje y herramientas de IA: <a href="/llms.txt">/llms.txt</a>. Última revisión: 14 de octubre de 2026 · 3 de Marjeshván 5787.</p>
+    <p class="nota">Existe un resumen de esta página en formato Markdown para modelos de lenguaje y herramientas de IA: <a href="/llms.txt">/llms.txt</a>. Última revisión: 12 de diciembre de 2026 · 2 de Tevet 5787.</p>
   </section>
 
 </main>
 
 <footer>
   <p>Zohar Latinoamérica · <a href="https://zoharlatinoamerica.site">zoharlatinoamerica.site</a> · 5787</p>
-  <p style="margin-top:.4rem;"><a href="/">Portal</a> · <a href="/parasha/">Parashá actual</a> · <a href="/ensayo/">Ensayo</a> · <a href="/biblioteca/">Biblioteca</a> · <a href="/#sosten">Sostén</a> · <a href="/acerca/">Acerca</a></p>
+  <p style="margin-top:.4rem;"><a href="/">Portal</a> · <a href="/parasha/">Parashá actual</a> · <a href="/ensayo/">Ensayo</a> · <a href="/biblioteca/">Biblioteca</a> · <a href="/#sosten">Sostén</a> · <a href="/acerca/">Acerca</a> · <a href="/metodologia/">Metodología</a></p>
 </footer>
 
 </body>

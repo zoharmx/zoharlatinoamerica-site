@@ -28,6 +28,7 @@ metadatos() {
     /biblioteca/)           echo "weekly 0.8" ;;
     /acerca/)               echo "monthly 0.8" ;;
     /parasha/archivo/)      echo "weekly 0.7" ;;
+    /metodologia/)          echo "monthly 0.7" ;;
     /parasha/*/)            echo "yearly 0.6" ;;
     *)                      echo "monthly 0.5" ;;
   esac

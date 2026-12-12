@@ -26,6 +26,18 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    - **Guion de video** (`GUION_VIDEO_...md`): gancho, 4 bloques, cierre con
      CTA, título A/B, miniatura, descripción y comentario fijado.
    - **Newsletter** (`NEWSLETTER_...md`): asunto + cuerpo corto con enlaces.
+2b. **Paquete de datos del «sólo aquí»** (desde Miketz 5787; método en
+   `/metodologia/`). `nueva-parasha.sh` crea `datos/<slug>-<año>/` y deja en el
+   recuadro el desplegable «Cómo se calculó» con TODO. Hay que poner:
+   - `reproducir.py`: Python estándar, **sin la base**, implementa las reglas
+     del calendario (copiar el núcleo de `datos/miketz-5787/reproducir.py`) y
+     la regla exacta de la cifra; **sale con 1 si una cifra publicada no
+     coincide**. Si la entrega cae después de Pésaj, implementar las uniones y
+     decir si sigue Israel o la diáspora.
+   - los CSV que genera (una fila por año; uno pequeño si hay proyección);
+   - cruzar el CSV fila por fila contra `gran_ciclo_hebreo.db` (0 discrepancias)
+     y decirlo en el desplegable y en EXPERIMENT_LOG;
+   - la fila de la entrega en la tabla `#datos` de `metodologia/index.html`.
 3. Añadir la entrega a la lista de `/acerca/#parasha` (la página de
    referencia para buscadores e IA; ver SEO.md).
    Commit + push a `main` (deploy automático) + verificación con curl.

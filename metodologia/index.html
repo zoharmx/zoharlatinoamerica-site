@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MVBPTTZR');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metodología — cómo se calculan las cifras del Gran Ciclo Hebreo · Zohar Latinoamérica</title>
+<meta name="description" content="El método detrás de cada cifra «sólo aquí»: el universo de 6.004 años (316 ciclos completos de 19), las reglas del calendario fijo, cómo se asigna cada parashá, las tres capas de verificación y los datos y scripts para reproducirlo todo sin nuestra base.">
+<link rel="icon" href="/assets/logo.png" type="image/png">
+<link rel="canonical" href="https://zoharlatinoamerica.site/metodologia/">
+<link rel="alternate" type="text/markdown" title="Resumen para modelos de lenguaje" href="https://zoharlatinoamerica.site/llms.txt">
+<meta property="og:title" content="Metodología del Gran Ciclo Hebreo">
+<meta property="og:description" content="Cómo se calcula cada cifra «sólo aquí» y cómo reproducirla sin nuestra base.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://zoharlatinoamerica.site/metodologia/">
+<meta property="og:image" content="https://zoharlatinoamerica.site/assets/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://zoharlatinoamerica.site/metodologia/#articulo",
+      "url": "https://zoharlatinoamerica.site/metodologia/",
+      "headline": "Metodología: cómo se calculan las cifras del Gran Ciclo Hebreo",
+      "inLanguage": "es",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
+      "publisher": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
+      "isPartOf": { "@id": "https://zoharlatinoamerica.site/#sitio" }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://zoharlatinoamerica.site/datos/miketz-5787/#dataset",
+      "name": "Miketz en los 6.004 años del Gran Ciclo Hebreo (AM 1–6004)",
+      "description": "Una fila por año hebreo: ciclo, posición, bisiesto, longitud del año, longitud de Kislev, fecha hebrea, día juliano y fecha gregoriana del Shabat de Miketz y día de Janucá. Incluye el script que lo recalcula desde las reglas del calendario fijo.",
+      "inLanguage": "es",
+      "creator": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
+      "isBasedOn": "https://zoharlatinoamerica.site/parasha/miketz-5787/",
+      "temporalCoverage": "-3760-10-07/2244-10-02",
+      "distribution": [
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://zoharlatinoamerica.site/datos/miketz-5787/miketz-6004-anos.csv" },
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://zoharlatinoamerica.site/datos/miketz-5787/proyeccion-yosef.csv" },
+        { "@type": "DataDownload", "encodingFormat": "text/x-python", "contentUrl": "https://zoharlatinoamerica.site/datos/miketz-5787/reproducir.py" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600&display=swap');
+
+:root {
+  --tinta:      #0e0b07;
+  --pergamino:  #f7f2e8;
+  --oro:        #b8922a;
+  --oro-claro:  #d4aa4a;
+  --carmesi:    #7a1e1e;
+  --azul:       #1a2340;
+  --azul-osc:   #12182e;
+  --hueso:      #ede8dc;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--pergamino); color: var(--tinta);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(17px, 2vw, 19px); line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--carmesi); }
+
+.barra {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .7rem clamp(1rem, 4vw, 2.5rem);
+  background: rgba(18,24,46,.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(184,146,42,.25);
+  font-family: 'Source Sans 3', sans-serif;
+}
+.barra a { color: rgba(255,255,255,.8); text-decoration: none; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.barra a:hover { color: var(--oro-claro); }
+.barra .marca { font-family: 'Cinzel', serif; font-weight: 700; color: #fff; letter-spacing: .12em; font-size: .9rem; }
+.barra .marca span { color: var(--oro-claro); }
+
+header {
+  background: var(--azul); text-align: center;
+  padding: 8rem 2rem 4rem; position: relative; overflow: hidden;
+}
+header::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(184,146,42,.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+.kicker {
+  font-family: 'Source Sans 3', sans-serif; font-size: .72rem; font-weight: 600;
+  letter-spacing: .26em; text-transform: uppercase; color: var(--oro-claro);
+  margin-bottom: 1rem;
+}
+header h1 {
+  font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #fff; font-weight: 700; margin-bottom: .8rem;
+}
+header p.sub {
+  font-style: italic; color: rgba(255,255,255,.65); max-width: 620px; margin: 0 auto;
+}
+
+main { max-width: 780px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) clamp(1.2rem, 5vw, 2rem); }
+main section { margin-bottom: 3rem; }
+main h2 {
+  font-family: 'Cinzel', serif; font-size: clamp(1.25rem, 3vw, 1.6rem);
+  color: var(--azul); margin-bottom: 1rem; padding-bottom: .4rem;
+  border-bottom: 1px solid rgba(184,146,42,.35);
+}
+main h3 { font-family: 'Cinzel', serif; font-size: 1.05rem; color: var(--carmesi); margin: 1.4rem 0 .4rem; }
+main p { margin-bottom: 1rem; }
+main ul, main ol { margin: 0 0 1rem 1.3rem; }
+main li { margin-bottom: .35rem; }
+.heb { color: var(--carmesi); }
+.indice {
+  background: #fffdf8; border: 1px solid rgba(184,146,42,.3); border-left: 3px solid var(--oro);
+  padding: 1.2rem 1.6rem; margin-bottom: 3rem; font-family: 'Source Sans 3', sans-serif; font-size: .9rem;
+}
+.indice ol { margin-bottom: 0; }
+.tabla-wrap { overflow-x: auto; margin-bottom: 1rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92em; background: #fffdf8; }
+th, td { text-align: left; padding: .45rem .7rem; border-bottom: 1px solid rgba(184,146,42,.25); vertical-align: top; }
+th { font-family: 'Source Sans 3', sans-serif; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #8a7a55; font-weight: 600; }
+.nota { font-family: 'Source Sans 3', sans-serif; font-size: .82rem; color: #6b5f45; }
+.canales li { list-style: none; margin-left: -1.3rem; padding: .5rem 0; border-bottom: 1px solid rgba(184,146,42,.18); }
+dt { font-family: 'Cinzel', serif; color: var(--azul); margin-top: 1.2rem; font-weight: 600; }
+dd { margin: .3rem 0 0; }
+
+footer {
+  background: var(--azul-osc); color: rgba(255,255,255,.5);
+  font-family: 'Source Sans 3', sans-serif; font-size: .78rem;
+  text-align: center; padding: 2.2rem 1.5rem; margin-top: 2rem;
+}
+footer a { color: rgba(212,170,74,.8); text-decoration: none; }
+pre, code { font-family: Consolas, 'Courier New', monospace; font-size: .85em; }
+pre { background: #fffdf8; border: 1px solid rgba(184,146,42,.3); padding: .9rem 1.1rem; overflow-x: auto; margin-bottom: 1rem; line-height: 1.5; }
+.caja { background: #fffdf8; border-left: 3px solid var(--carmesi); padding: 1rem 1.3rem; margin-bottom: 1rem; }
+</style>
+<!-- Vercel Web Analytics: conteo anónimo de visitas, sin cookies -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MVBPTTZR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager -->
+
+<div class="barra">
+  <a class="marca" href="/">ZOHAR <span>LATINOAMÉRICA</span></a>
+  <div style="display:flex;gap:1.4rem;flex-wrap:wrap;">
+    <a href="/parasha/">Parashá actual</a>
+    <a href="/biblioteca/">Biblioteca</a>
+    <a href="/#sosten">Sostén</a>
+  </div>
+</div>
+
+<header>
+  <p class="kicker">Metodología</p>
+  <h1>Cómo se calculan las cifras</h1>
+  <p class="sub">Cada parashá trae un recuadro «sólo aquí» con una estadística sobre los 6.004 años del Gran Ciclo Hebreo. Aquí está el método completo, y en cada entrega, los datos y un script para que cualquiera la recalcule sin nuestra base.</p>
+</header>
+
+<main>
+
+  <nav class="indice" aria-label="Contenido">
+    <ol>
+      <li><a href="#universo">El universo de 6.004 años</a></li>
+      <li><a href="#reglas">Las reglas del calendario</a></li>
+      <li><a href="#proyeccion">Qué es proyección y qué no</a></li>
+      <li><a href="#parasha">Cómo se asigna cada parashá</a></li>
+      <li><a href="#verificacion">Las tres capas de verificación</a></li>
+      <li><a href="#datos">Los datos de cada entrega</a></li>
+      <li><a href="#base">¿Por qué no se publica la base?</a></li>
+    </ol>
+  </nav>
+
+  <section id="universo">
+    <h2>1. El universo de 6.004 años</h2>
+    <p>La base va del <strong>año 1 al 6004 de la creación</strong> (AM 1 – AM 6004): del lunes 7 de octubre de 3761 antes de la era común (calendario juliano), el 1 de Tishrei del año 1, al 2 de octubre de 2244, el último día del año 6004.</p>
+    <p><strong>Por qué empieza ahí:</strong> el calendario hebreo fijo cuenta todos sus meses desde el molad de la Creación, <span class="heb">בהר״ד</span> (BeHaRaD: día 2, 5 horas, 204 partes). Es el punto cero del propio sistema, así que no hay un año anterior que calcular.</p>
+    <p><strong>Por qué termina ahí:</strong> 6.004 = 316 × 19. Son <strong>316 ciclos de 19 años completos</strong>, el último cerrado en AM 6004, sin ningún ciclo a medias que sesgara las proporciones de años bisiestos o de tipos de año. Es el primer cierre de ciclo después del año 6000.</p>
+    <p><strong>Cómo se seleccionan las fechas:</strong> no se seleccionan. La base tiene <strong>cada día</strong> del intervalo (2.192.942) y cada estadística recorre <strong>todos los años</strong>, sin muestreo ni exclusiones. Cuando una entrega dice «5.397 de 6.004», el denominador son los 6.004 años y cada año cuenta una vez.</p>
+  </section>
+
+  <section id="reglas">
+    <h2>2. Las reglas del calendario</h2>
+    <div class="tabla-wrap"><table>
+      <tr><th>Regla</th><th>Valor</th></tr>
+      <tr><td>Mes sinódico</td><td>29 días, 12 horas y 793 partes (1 hora = 1.080 partes)</td></tr>
+      <tr><td>Años bisiestos (13 meses, con Adar II)</td><td>los años 3, 6, 8, 11, 14, 17 y 19 de cada ciclo de 19</td></tr>
+      <tr><td colspan="2" class="nota">Las horas del molad se cuentan desde el anochecer (las 18 h del día anterior), como en el cómputo tradicional.</td></tr>
+      <tr><td>Molad Zaken</td><td>si el molad de Tishrei cae a mediodía o después, Rosh Hashaná pasa al día siguiente</td></tr>
+      <tr><td>GaTaRaD</td><td>año común con molad en martes a las 9 h 204 p o después: pasa al día siguiente</td></tr>
+      <tr><td>BeTuTaKPaT</td><td>año que sigue a un bisiesto con molad en lunes a las 15 h 589 p o después: pasa al día siguiente</td></tr>
+      <tr><td>Lo ADU Rosh</td><td>Rosh Hashaná nunca en domingo, miércoles ni viernes</td></tr>
+      <tr><td>Jeshván y Kislev</td><td>29/29 en el año deficiente (353 o 383 días), 29/30 en el regular (354/384), 30/30 en el completo (355/385)</td></tr>
+    </table></div>
+    <p>Todo lo demás sale de aquí. Nadie programó que el 10 de Tevet no caiga nunca en Shabat, ni que Miketz no caiga nunca en el quinto día de Janucá: lo producen estas reglas.</p>
+  </section>
+
+  <section id="proyeccion">
+    <h2>3. Qué es proyección y qué no</h2>
+    <div class="caja"><p style="margin:0;">El calendario fijo rige desde Hillel II, en el siglo IV de la era común. Antes, los meses se fijaban por testimonio de la luna nueva y los años se intercalaban por decisión del tribunal. <strong>Toda fecha anterior es una proyección hacia atrás de las reglas fijas, no un registro histórico.</strong> Cada entrega lo dice cuando usa una (por ejemplo, los siete años de Yosef en Miketz).</p></div>
+    <p>Las estadísticas de distribución («en cuántos años cae Miketz en tal día») no dependen de eso: describen el comportamiento de las reglas en un ciclo largo, que es el que tiene hoy el calendario y el que tendrá mañana.</p>
+  </section>
+
+  <section id="parasha">
+    <h2>4. Cómo se asigna cada parashá</h2>
+    <p>La Torá se lee en un ciclo anual que empieza con Bereshit el primer Shabat <strong>después</strong> del 22 de Tishrei (Shemini Atzeret; en la diáspora, el 23, Simjat Torá, que nunca cae en Shabat, de modo que el resultado es el mismo). A partir de ahí cada Shabat lleva la parashá siguiente, salvo cuando una festividad ocupa el Shabat o cuando dos parashiot se leen juntas para que el ciclo cierre a tiempo.</p>
+    <p>Entre Bereshit y Miketz <strong>ninguna parashá se une con otra y ninguna festividad desplaza un Shabat</strong>, así que la regla es exacta: la parashá número <em>n</em> se lee <em>n</em> − 1 semanas después de Bereshit. Miketz, la décima, cae 63 días después. Las uniones posibles (Vayakhel-Pekudei, Tazría-Metsorá, Ajaré Mot-Kedoshim, Behar-Bejukotai, Jukat-Balak, Matot-Masé, Nitzavim-Vayelej) empiezan en Shemot, con Vayakhel-Pekudei antes de Pésaj, y las diferencias entre Israel y la diáspora, después de Pésaj; cuando una entrega cae en esa parte del año, su script implementa la regla completa y dice cuál de los dos calendarios sigue.</p>
+    <p>Los días de una festividad se cuentan desde su primer día: <strong>día de Janucá = (fecha − 25 de Kislev) + 1</strong>, de 1 a 8.</p>
+  </section>
+
+  <section id="verificacion">
+    <h2>5. Las tres capas de verificación</h2>
+    <ol>
+      <li><strong>Cálculo independiente, sin la base.</strong> Cada cifra se recalcula con un script que implementa las reglas desde cero, sólo con Python estándar, y que falla si algún número no coincide con el publicado. Ese script es el que se publica.</li>
+      <li><strong>Cruce fila por fila con la base.</strong> El resultado del script se compara año por año con <code>gran_ciclo_hebreo.db</code>: fecha hebrea, fecha civil, día de la semana, ciclo, posición y longitud del año. Para Miketz: 6.004 filas, 0 discrepancias.</li>
+      <li><strong>Contraste con el año en curso.</strong> La fecha de la semana, la lectura, la haftará y los horarios se comprueban contra <a href="https://www.hebcal.com/">Hebcal</a>, un calendario de terceros.</li>
+    </ol>
+    <p>La base, además, pasó en septiembre de 2026 una auditoría completa contra otra implementación escrita desde cero: coinciden los 6.004 años en inicio, longitud, tipo, ciclo y posición, y la secuencia de 2.192.942 días es continua, sin huecos ni duplicados. Los defectos que encontró aquella auditoría, y los de la revisión de octubre, estaban alrededor del núcleo, nunca en él; están descritos en <a href="/acerca/#gran-ciclo">Acerca</a>.</p>
+  </section>
+
+  <section id="datos">
+    <h2>6. Los datos de cada entrega</h2>
+    <p>Cada recuadro «sólo aquí» enlaza a una carpeta <code>/datos/&lt;parashá&gt;/</code> con:</p>
+    <ul>
+      <li>un <strong>CSV</strong> con una fila por año (AM 1–6004) y las columnas que la estadística necesita;</li>
+      <li>cuando la entrega trae una proyección, un CSV pequeño con los años que intervienen, su longitud y la posición de cada bisiesto;</li>
+      <li><strong><code>reproducir.py</code></strong>, que regenera esos CSV desde las reglas y verifica cada cifra publicada.</li>
+    </ul>
+    <pre>python reproducir.py --csv miketz-6004-anos.csv --proyeccion proyeccion-yosef.csv</pre>
+    <p>Las fechas gregorianas son del calendario gregoriano proléptico con año astronómico (−3760 = 3761 a. e. c.), y el día juliano es el astronómico (1 de enero de 2000 = 2.451.545).</p>
+    <h3>Entregas con datos</h3>
+    <div class="tabla-wrap"><table>
+      <tr><th>Parashá</th><th>Qué se calcula</th><th>Archivos</th></tr>
+      <tr><td><a href="/parasha/miketz-5787/">Miketz 5787</a></td><td>fecha de Miketz y día de Janucá en los 6.004 años; los 7 + 7 años de Yosef</td><td><a href="/datos/miketz-5787/miketz-6004-anos.csv">miketz-6004-anos.csv</a> · <a href="/datos/miketz-5787/proyeccion-yosef.csv">proyeccion-yosef.csv</a> · <a href="/datos/miketz-5787/reproducir.py">reproducir.py</a></td></tr>
+    </table></div>
+    <p class="nota">Las entregas anteriores a Miketz 5787 se calcularon con el mismo método, pero se publicaron antes de que existiera esta sección y no traen paquete de datos.</p>
+  </section>
+
+  <section id="base">
+    <h2>7. ¿Por qué no se publica la base?</h2>
+    <p>Porque para verificar no hace falta. El calendario hebreo es determinista: las mismas reglas dan las mismas fechas en cualquier computadora, y el script de cada entrega llega a las mismas cifras sin leer un solo registro de la base. Lo que hay que poder auditar es el algoritmo, y ése está publicado completo.</p>
+    <p>La base, de 446 MB, es la herramienta de trabajo de la escuela y alimenta el <a href="https://calendario.zoharlatinoamerica.site/">calendario público</a>, donde cualquier día de los 6.004 años se puede consultar. Si investigas y necesitas acceso a la base completa, escribe a <a href="mailto:zoharlatinoamerica@gmail.com">zoharlatinoamerica@gmail.com</a>.</p>
+    <p class="nota">¿Encontraste una cifra que no coincide? Escríbenos o déjalo en los comentarios de la parashá: se corrige y se anota. Última revisión: 12 de diciembre de 2026 · 2 de Tevet 5787.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Zohar Latinoamérica · <a href="https://zoharlatinoamerica.site">zoharlatinoamerica.site</a> · 5787</p>
+  <p style="margin-top:.4rem;"><a href="/">Portal</a> · <a href="/parasha/">Parashá actual</a> · <a href="/ensayo/">Ensayo</a> · <a href="/biblioteca/">Biblioteca</a> · <a href="/#sosten">Sostén</a> · <a href="/acerca/">Acerca</a> · <a href="/metodologia/">Metodología</a></p>
+</footer>
+
+</body>
+</html>

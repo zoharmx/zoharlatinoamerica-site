@@ -54,6 +54,11 @@ Ninguno compite por ese nombre exacto: es tu marca, y una vez indexado es muy ga
   gente no ve (o texto con `display:none`) es *cloaking* y Google penaliza el dominio.
 - **`/llms.txt`** (formato llmstxt.org): el mismo contexto en Markdown para
   modelos de lenguaje. Google no lo usa oficialmente; otros asistentes sí lo leen.
+- **`/metodologia/`** (12 dic 2026): método de las cifras «sólo aquí» (universo
+  de 6.004 años = 316 ciclos de 19, reglas, asignación de parashiot, verificación)
+  con JSON-LD `TechArticle` + `Dataset`. Los datos de cada entrega viven en
+  `/datos/<slug>-<año>/` (CSV + `reproducir.py`). Al añadir una entrega con datos,
+  sumar su fila a la tabla y su `distribution` al `Dataset` si se quiere declarar.
 - **`robots.txt`** nombra y permite los rastreadores de IA (GPTBot, ClaudeBot,
   PerplexityBot, Google-Extended…).
 - El handle real de YouTube es **@zoharlatinoamerica8687** (`@zoharlatinoamerica`

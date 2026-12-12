@@ -33,7 +33,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "inLanguage": "es",
   "url": "https://zoharlatinoamerica.site/parasha/miketz-5787/",
   "image": "https://zoharlatinoamerica.site/assets/logo.png",
-  "dateModified": "2026-12-11",
+  "dateModified": "2026-12-12",
   "author": { "@type": "Organization", "name": "Zohar Latinoamérica", "url": "https://zoharlatinoamerica.site/" },
   "editor": { "@type": "Person", "@id": "https://zoharlatinoamerica.site/#eduardo-rodriguez", "name": "Eduardo Rodríguez", "alternateName": "Jesús Eduardo Rodríguez Saucedo", "url": "https://www.eduardorodriguez.site/" },
   "publisher": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
@@ -125,6 +125,12 @@ article blockquote .fuente { display: block; margin-top: .6rem; font-style: norm
   border: 1px solid rgba(184,146,42,.4); font-size: .95em;
 }
 .dato-ciclo .etiqueta { font-family: 'Source Sans 3', sans-serif; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--oro-claro); margin-bottom: .5rem; }
+.dato-ciclo details.calculo { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid rgba(184,146,42,.3); font-family: 'Source Sans 3', sans-serif; font-size: .88em; }
+.dato-ciclo details.calculo summary { cursor: pointer; color: var(--oro-claro); letter-spacing: .06em; }
+.dato-ciclo details.calculo p, .dato-ciclo details.calculo ul { margin-top: .6rem; }
+.dato-ciclo details.calculo ul { margin-left: 1.2rem; }
+.dato-ciclo details.calculo a { color: var(--oro-claro); }
+.dato-ciclo details.calculo code { font-size: .92em; }
 .archivo {
   margin: 2.4rem 0; padding: 1.2rem 1.6rem;
   background: var(--hueso); border-left: 3px solid var(--carmesi);
@@ -271,6 +277,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p style="margin-top:.8rem;">Y eso quiere decir que <strong>Miketz cae dentro de Janucá en 5.397 de 6.004 años</strong>, nueve de cada diez. Sólo queda fuera cuando cae el 4 de Tevet, en los 607 años en que Kislev tiene 29 días. Es, con mucho, la parashá de Janucá. Según el año, se lee en el tercer día (599), el cuarto (1.316), el sexto (1.681, que es Rosh Jódesh y saca tres rollos de la Torá; Shulján Aruj, Óraj Jayim 684:3), el séptimo (693) o el octavo (<strong>1.108</strong>, como este año). Nunca en el quinto: el 29 de Kislev no cae en Shabat en ningún año, porque el 25 de Kislev nunca cae en martes.</p>
     <p style="margin-top:.8rem;">Esos 1.108 años son los mismos en que Janucá tiene dos Shabatot, y sólo en ellos se lee la haftará de hoy. La Guemará lo dice así: <em>en Janucá se lee de los príncipes y la haftará es de las luces de Zejariá; y si caen dos Shabatot, el primero con las luces de Zejariá y el último con las luces de Shlomó</em> (Meguilá 31a). Este año se lee, y <strong>el año que viene, 5788, también</strong>; después, la próxima vez será en 5791.</p>
     <p style="margin-top:.8rem;">Y una proyección, con la cronología de Rashi (Bereshit 37:34): Yosef se presenta ante el faraón a los treinta años, en AM 2229, posición 6 del ciclo #118. Los siete años de abundancia (AM 2229–2235) y los siete de hambre anunciados (AM 2236–2242), medidos con el calendario fijo, duran exactamente lo mismo: <strong>2.569 días cada tramo, 367 semanas justas</strong>, con tres años bisiestos cada uno. La semana pasada, los diecisiete años de Yaakov con Yosef y los diecisiete de Egipto salieron distintos por un mes entero. Aquí las siete vacas gordas y las siete flacas miden lo mismo al día: «el sueño del faraón es uno» (Bereshit 41:25). En tiempos de Yosef no había calendario fijo; es una proyección, no el día exacto. Y Rashi añade que el hambre no duró los siete: cuando Yaakov llegó a Egipto, al segundo año, <em>vino la bendición con sus pasos, empezaron a sembrar y se acabó el hambre</em> (Rashi sobre Bereshit 47:19).</p>
+    <details class="calculo">
+      <summary>Cómo se calculó · datos para reproducirlo</summary>
+      <p><strong>Universo:</strong> los 6.004 años de la base (AM 1–6004, 316 ciclos de 19 completos), todos, sin muestreo; cada año cuenta una vez.</p>
+      <p><strong>Regla de la parashá:</strong> Bereshit se lee el primer Shabat después del 22 de Tishrei, y de Bereshit a Miketz ninguna parashá se une con otra, así que Miketz, la décima, cae exactamente 63 días después. <strong>Día de Janucá</strong> = (fecha − 25 de Kislev) + 1. Si Kislev tiene 30 días, Miketz cae entre el 27 de Kislev y el 2 de Tevet, siempre dentro de Janucá; si tiene 29, puede caer el 4 de Tevet, ya fuera.</p>
+      <p><strong>Proyección de Yosef:</strong> AM 2229–2235 suman 383 + 354 + 385 + 355 + 354 + 383 + 355 = 2.569 días; AM 2236–2242 suman 354 + 383 + 355 + 354 + 385 + 353 + 385 = 2.569. Bisiestos en las posiciones 6, 8 y 11 del ciclo #118 en el primer tramo, y 14, 17 y 19 en el segundo.</p>
+      <p><strong>Verificación:</strong> un script independiente, sin la base y sólo con Python estándar, reproduce todas las cifras de este recuadro; su resultado coincide año por año con <code>gran_ciclo_hebreo.db</code> (6.004 filas, 0 discrepancias).</p>
+      <ul>
+        <li><a href="/datos/miketz-5787/miketz-6004-anos.csv">miketz-6004-anos.csv</a>: una fila por año (fecha de Miketz, día de Janucá, longitud del año y de Kislev, ciclo, posición, bisiesto)</li>
+        <li><a href="/datos/miketz-5787/proyeccion-yosef.csv">proyeccion-yosef.csv</a>: los 14 años de Yosef, con sus días acumulados</li>
+        <li><a href="/datos/miketz-5787/reproducir.py">reproducir.py</a>: <code>python reproducir.py</code> recalcula y verifica todo</li>
+      </ul>
+      <p>El método completo, las reglas del calendario y qué es proyección: <a href="/metodologia/">Metodología</a>.</p>
+    </details>
   </div>
 
   <h2>La haftará: las lámparas de Shlomó</h2>

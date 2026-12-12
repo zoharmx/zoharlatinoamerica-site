@@ -1290,3 +1290,35 @@ haftará de las lámparas de Shlomó, avance de Vayigash.
    Vayetzé, Vayishlaj, Vayeshev y Miketz.
 5. Vayigash 5787 (19 dic, 9 de Tevet; víspera del 10 de Tevet): pedirla **el
    lunes 14 de diciembre**.
+
+## Metodología y datos reproducibles — 12 dic 2026 (2 de Tevet 5787)
+
+Pedido del dueño: documentar el universo de 6.004 años, la lógica de la
+clasificación, la secuencia de años de la proyección y la reproducibilidad.
+
+- **`/metodologia/`** (nueva): universo AM 1–6004 = **316 × 19**, del lunes
+  7 oct 3761 a. e. c. (juliano; JDN 347998) al 2 oct 2244; sin muestreo, cada año
+  cuenta una vez. Reglas del calendario, advertencia de proyección (antes de
+  Hillel II), regla de asignación (Bereshit = primer Shabat después del 22 de
+  Tishrei; hasta Miketz no hay uniones, así que la parashá n cae n−1 semanas
+  después), tres capas de verificación, tabla de entregas con datos, y por qué
+  no se publica la base (el calendario es determinista; acceso a investigadores
+  por correo).
+- **`/datos/miketz-5787/`**: `reproducir.py` (stdlib, sin la base) +
+  `miketz-6004-anos.csv` (6.004 filas) + `proyeccion-yosef.csv` (14 filas).
+  El script reprodujo **todas** las cifras publicadas (fechas 599/1.316/1.681/
+  1.801/607, 5.397 dentro, día VIII 1.108, próximos 5787/5788/5791, 2.569 + 2.569
+  días con 3 + 3 bisiestos, AM 2229 = ciclo 118 posición 6) y su CSV se cruzó
+  contra `gran_ciclo_hebreo.db` (fecha hebrea, Shabat, fecha civil, ciclo,
+  posición, longitud, bisiesto): **6.004 filas, 0 discrepancias**.
+  Detalle de paso: con Kislev de 30 días Miketz cae siempre dentro de Janucá
+  (27/28/30 Kislev, 2 Tevet); con 29: 28 Kislev (232), 2 Tevet = día VII (693)
+  o 4 Tevet, fuera (607).
+- Miketz lleva ahora el desplegable «Cómo se calculó» en el recuadro;
+  `nueva-parasha.sh` lo clona con TODO, crea `datos/<slug>-<año>/` y lo verifica
+  en el paso 4b. Paso 2b nuevo en PARASHA_PIPELINE.md. `/acerca/` (sección
+  «Reproducible sin la base» + pregunta frecuente) y `/llms.txt` actualizados en
+  el mismo commit.
+- Pendiente de criterio: `/acerca/`, `llms.txt` y la portada dicen que la base
+  llega al «2243»; es el año en que empieza AM 6004 (16 sep 2243), que termina el
+  2 oct 2244. No se cambió para no desalinearlo del calendario público.

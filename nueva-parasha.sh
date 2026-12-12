@@ -15,6 +15,8 @@
 #   4. Anade la entrada al ItemList y al listado visible de /parasha/archivo/.
 #   5. Regenera sitemap.xml con ./generar-sitemap.sh.
 #   6. Imprime el comando de IndexNow y el orden de publicacion.
+#   Ademas crea datos/<slug>-<anio>/ y deja en el recuadro «solo aqui» el
+#   desplegable «Como se calculo», que enlaza al CSV y al reproducir.py.
 #
 # NO redacta el comentario: deja marcadores TODO visibles en el cuerpo del
 # articulo. La pagina no debe publicarse hasta que un humano los sustituya;
@@ -90,6 +92,7 @@ perl -0pe '
   my ($actual,$nomactual)  = (@ENV{qw(ACTUAL NOMBRE_ACTUAL)});
   my $perma = "$host$nuevo";
   my $todo  = "TODO";
+  (my $datos = $nuevo) =~ s{^/parasha/}{/datos/};
 
   # --- head: identidad de la pagina nueva
   s{<title>[^<]*</title>}{<title>Parashat $nombre $ENV{ANIO} — $todo | Zohar Latinoamérica</title>};
@@ -137,6 +140,15 @@ perl -0pe '
   <div class="dato-ciclo">
     <p class="etiqueta">La posición en el Gran Ciclo · sólo aquí</p>
     <p>TODO — posicion del anio en el ciclo metonico y lectura del calendario.</p>
+    <details class="calculo">
+      <summary>Cómo se calculó · datos para reproducirlo</summary>
+      <p>TODO — universo (6.004 años, cada uno cuenta una vez), regla exacta de la cifra y verificacion: script sin la base + cruce fila por fila con gran_ciclo_hebreo.db.</p>
+      <ul>
+        <li>TODO — CSV de una fila por anio en ${datos}</li>
+        <li><a href="${datos}reproducir.py">reproducir.py</a>: <code>python reproducir.py</code> recalcula y verifica todo</li>
+      </ul>
+      <p>El método completo, las reglas del calendario y qué es proyección: <a href="/metodologia/">Metodología</a>.</p>
+    </details>
   </div>
 
   <p style="font-style:italic;color:#6b5d3f;">Shabat Shalom. TODO — linea de cierre.</p>
@@ -148,6 +160,10 @@ $2}s;
 ' "$FUENTE" > "$DIR/index.html"
 
 echo "  creado  $DIR/index.html"
+# Paquete de datos del recuadro «solo aqui» (ver /metodologia/#datos).
+DATOS="datos/$SLUG-$ANIO"
+mkdir -p "$DATOS"
+echo "  creado  $DATOS/ (vacio: falta reproducir.py + CSV)"
 
 # ------------------------------------------- 2. archivar la entrega saliente
 if ! grep -q 'class="archivo-aviso"' "$FUENTE"; then
@@ -209,6 +225,7 @@ verifica "el cuerpo de $DIR/index.html no se vacio (quedo el texto de $NOMBRE_AC
 if grep -qE 'VideoObject|img\.youtube\.com|youtube-nocookie' "$DIR/index.html"; then
   echo "  ERROR: $DIR/index.html heredo el video de $NOMBRE_ACTUAL" >&2; fallos=$((fallos+1))
 fi
+verifica "$DIR/index.html no recibio el desplegable «Como se calculo»"          'details class="calculo"' "$DIR/index.html"
 verifica "$FUENTE no quedo marcada como archivada" \
          'class="archivo-aviso"' "$FUENTE"
 verifica "vercel.json no apunta a $NUEVO" "$NUEVO" vercel.json
@@ -229,6 +246,7 @@ echo
 
 # ------------------------------------------------------- 6. que falta
 PENDIENTES=$(grep -c 'TODO' "$DIR/index.html" || true)
+[ -f "$DATOS/reproducir.py" ] || PENDIENTES="$PENDIENTES (+ falta $DATOS/reproducir.py)"
 PEND_ARCH=$(grep -c 'TODO' "$ARCHIVO" || true)
 
 cat <<FIN
@@ -238,6 +256,13 @@ Quedan $PENDIENTES marcadores TODO en $DIR/index.html
 y $PEND_ARCH en $ARCHIVO. NO publiques hasta sustituirlos todos:
 
   grep -n TODO $DIR/index.html $ARCHIVO
+
+Y el paquete de datos del recuadro «solo aqui» (ver /metodologia/#datos):
+
+  $DATOS/reproducir.py   Python estandar, SIN la base; sale 1 si una cifra no coincide
+  $DATOS/*.csv           generados por el script (una fila por anio)
+  cruzar el CSV fila por fila contra gran_ciclo_hebreo.db (0 discrepancias)
+  anadir la fila de la entrega en la tabla de metodologia/index.html
 
 Despues, en este orden:
 

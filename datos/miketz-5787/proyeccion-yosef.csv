@@ -1,0 +1,15 @@
+am,tramo,ciclo,posicion,bisiesto,dias_en_ano,dias_acumulados_en_el_tramo
+2229,abundancia,118,6,1,383,383
+2230,abundancia,118,7,0,354,737
+2231,abundancia,118,8,1,385,1122
+2232,abundancia,118,9,0,355,1477
+2233,abundancia,118,10,0,354,1831
+2234,abundancia,118,11,1,383,2214
+2235,abundancia,118,12,0,355,2569
+2236,hambre,118,13,0,354,354
+2237,hambre,118,14,1,383,737
+2238,hambre,118,15,0,355,1092
+2239,hambre,118,16,0,354,1446
+2240,hambre,118,17,1,385,1831
+2241,hambre,118,18,0,353,2184
+2242,hambre,118,19,1,385,2569
