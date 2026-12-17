@@ -1322,3 +1322,60 @@ clasificación, la secuencia de años de la proyección y la reproducibilidad.
 - Pendiente de criterio: `/acerca/`, `llms.txt` y la portada dicen que la base
   llega al «2243»; es el año en que empieza AM 6004 (16 sep 2243), que termina el
   2 oct 2244. No se cambió para no desalinearlo del calendario público.
+
+## Vayigash 5787 — entregada el 16 dic 2026 (6 de Tevet), tres días antes del Shabat
+
+- **Lectura:** Shabat 19 dic 2026, 9 de Tevet 5787, víspera del ayuno del 10
+  de Tevet (domingo 20). Bereshit 44:18–47:27 · Haftará Yejezkel 37:15–28
+  (Hebcal, diáspora e Israel iguales). Velas en Monterrey 17:36; ayuno 6:10–18:25.
+- **Gran Ciclo (leído de la base):** ciclo 305, posición 11, bisiesto, luna
+  gibosa creciente, mazal ♑ Gdí (derivado de `am_month` = 10).
+- **Título:** «Vayigash: cuando los reyes se acercan» (Zohar, Vayigash 2:13:
+  *Yehudá es rey y Yosef es rey*), con contrapunto en el 10 de Tevet: el rey
+  de Babel que «se apoyó» sobre Jerusalén (Yejezkel 24:2).
+- **«Sólo aquí»:** fecha de Vayigash en 6.004 años (4/5/6/7/9/11 de Tevet =
+  599/1.084/232/1.681/1.801/607); 10 de Tevet por día de la semana: dom 1.801,
+  mar 1.681, vie 1.206, jue 1.084, mié 232, **lun 0, Shabat 0**. Los otros tres
+  ayunos (3 Tishrei, 17 Tamuz, 9 Av) caen en viernes 0 veces y en Shabat
+  1.915/1.683/1.683. Confirma la segunda frase de Abudraham que cita el Beit
+  Yosef (OJ 550: *el 10 de Tevet cae a veces en viernes… los demás ayunos
+  nunca*); la primera (no se trasladaría si cayera en Shabat) no llega a
+  probarse nunca. Viernes = víspera de Vayigash (607) o de Vayeji (599);
+  recientes 5781/5784/5785, próximo 5795 (22 dic 2034).
+- **Datos:** `/datos/vayigash-5787/` — `reproducir.py` (núcleo copiado de
+  Miketz, sin la base) + `vayigash-6004-anos.csv`. El script **atrapó un error
+  mío** antes de publicar: había escrito 5781 y 5785 como los dos viernes más
+  recientes y faltaba 5784 (22 dic 2023); se corrigió la cifra esperada y el
+  texto. Cruce fila por fila contra `gran_ciclo_hebreo.db` (fecha hebrea y civil
+  de Vayigash, Shabat, ciclo, posición, longitud, bisiesto, día de la semana de
+  los cuatro ayunos): **6.004 filas, 0 discrepancias**. Fila nueva en
+  `/metodologia/#datos` + Dataset JSON-LD; la regla de asignación ahora dice
+  «entre Bereshit y Vayeji».
+- **Verificado en Sefaria:** Bereshit 37:27; 44:18, 44:30–34; 45:1–5, 45:8,
+  45:14, 45:24, 45:26–28; 46:1–4, 46:27–30; 47:7–10, 47:27 · Rashi sobre
+  37:34, 44:18, 45:1–5, 45:12, 45:14, 45:24, 45:27, 46:1, 46:4, 46:28, 46:29,
+  47:9, 47:10 · Zohar, Vayigash 1, 2, 3, 4 · Jaguigá 4b · Meguilá 16b ·
+  Yejezkel 24:1–2, 37:15–28 · Melajim II 25:1 · Zejariá 8:19 · SA OJ 249:4,
+  549:1, 550:3 · Mishná Berurá 550:9 · Beit Yosef OJ 550.
+
+**Notas de fuentes:**
+- Zohar, Vayigash 1:1–6: el inglés de Sefaria omite las primeras líneas
+  (repetición del pasaje de las letras); la guía sólo usa 1:1 y 1:7–9.
+- Zohar, Vayigash 3:3 («Yosef fue vendido por causa de Yehudá… y temía que no
+  se perdiera») se tradujo del arameo; el inglés lo resume.
+- Rashi 45:12 cita Meguilá 16b sólo en la anotación inglesa; se cotejó en la
+  Guemará misma (Rabí Elazar, «los ojos de Binyamín» y «cuellos» en plural).
+- Rashi 37:34: el hebreo dice «מגילה ט"ז», el inglés «Megillah 17a»; la guía
+  pone 16b–17a.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Vayigash.
+2. Search Console: reenviar `sitemap.xml` y solicitar indexación de
+   `/parasha/vayigash-5787/`.
+3. Newsletter jueves 17 o viernes 18 antes de velas (o el domingo 20, con
+   «leímos»); video cuando se pueda (guion listo; el domingo del ayuno es buen
+   día).
+4. Siguen sin video Ékev → Bereshit, Lej Lejá, Vayerá, Jayé Sará, Toldot,
+   Vayetzé, Vayishlaj, Vayeshev, Miketz y Vayigash.
+5. Vayeji 5787 (26 dic, 16 de Tevet; cierra Bereshit): pedirla **el lunes 21
+   de diciembre**.

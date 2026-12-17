@@ -50,6 +50,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://zoharlatinoamerica.site/datos/miketz-5787/proyeccion-yosef.csv" },
         { "@type": "DataDownload", "encodingFormat": "text/x-python", "contentUrl": "https://zoharlatinoamerica.site/datos/miketz-5787/reproducir.py" }
       ]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://zoharlatinoamerica.site/datos/vayigash-5787/#dataset",
+      "name": "Vayigash y el 10 de Tevet en los 6.004 años del Gran Ciclo Hebreo (AM 1–6004)",
+      "description": "Una fila por año hebreo: ciclo, posición, bisiesto, longitud del año, longitud de Kislev, fecha hebrea, día juliano y fecha gregoriana del Shabat de Vayigash; fecha y día de la semana del 10 de Tevet, y día de la semana del 3 de Tishrei, el 17 de Tamuz y el 9 de Av. Incluye el script que lo recalcula desde las reglas del calendario fijo.",
+      "inLanguage": "es",
+      "creator": { "@id": "https://zoharlatinoamerica.site/#organizacion" },
+      "isBasedOn": "https://zoharlatinoamerica.site/parasha/vayigash-5787/",
+      "temporalCoverage": "-3760-10-07/2244-10-02",
+      "distribution": [
+        { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://zoharlatinoamerica.site/datos/vayigash-5787/vayigash-6004-anos.csv" },
+        { "@type": "DataDownload", "encodingFormat": "text/x-python", "contentUrl": "https://zoharlatinoamerica.site/datos/vayigash-5787/reproducir.py" }
+      ]
     }
   ]
 }
@@ -220,7 +234,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section id="parasha">
     <h2>4. Cómo se asigna cada parashá</h2>
     <p>La Torá se lee en un ciclo anual que empieza con Bereshit el primer Shabat <strong>después</strong> del 22 de Tishrei (Shemini Atzeret; en la diáspora, el 23, Simjat Torá, que nunca cae en Shabat, de modo que el resultado es el mismo). A partir de ahí cada Shabat lleva la parashá siguiente, salvo cuando una festividad ocupa el Shabat o cuando dos parashiot se leen juntas para que el ciclo cierre a tiempo.</p>
-    <p>Entre Bereshit y Miketz <strong>ninguna parashá se une con otra y ninguna festividad desplaza un Shabat</strong>, así que la regla es exacta: la parashá número <em>n</em> se lee <em>n</em> − 1 semanas después de Bereshit. Miketz, la décima, cae 63 días después. Las uniones posibles (Vayakhel-Pekudei, Tazría-Metsorá, Ajaré Mot-Kedoshim, Behar-Bejukotai, Jukat-Balak, Matot-Masé, Nitzavim-Vayelej) empiezan en Shemot, con Vayakhel-Pekudei antes de Pésaj, y las diferencias entre Israel y la diáspora, después de Pésaj; cuando una entrega cae en esa parte del año, su script implementa la regla completa y dice cuál de los dos calendarios sigue.</p>
+    <p>Entre Bereshit y Vayeji <strong>ninguna parashá se une con otra y ninguna festividad desplaza un Shabat</strong>, así que la regla es exacta: la parashá número <em>n</em> se lee <em>n</em> − 1 semanas después de Bereshit. Miketz, la décima, cae 63 días después; Vayigash, la undécima, 70. Las uniones posibles (Vayakhel-Pekudei, Tazría-Metsorá, Ajaré Mot-Kedoshim, Behar-Bejukotai, Jukat-Balak, Matot-Masé, Nitzavim-Vayelej) empiezan en Shemot, con Vayakhel-Pekudei antes de Pésaj, y las diferencias entre Israel y la diáspora, después de Pésaj; cuando una entrega cae en esa parte del año, su script implementa la regla completa y dice cuál de los dos calendarios sigue.</p>
     <p>Los días de una festividad se cuentan desde su primer día: <strong>día de Janucá = (fecha − 25 de Kislev) + 1</strong>, de 1 a 8.</p>
   </section>
 
@@ -228,7 +242,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h2>5. Las tres capas de verificación</h2>
     <ol>
       <li><strong>Cálculo independiente, sin la base.</strong> Cada cifra se recalcula con un script que implementa las reglas desde cero, sólo con Python estándar, y que falla si algún número no coincide con el publicado. Ese script es el que se publica.</li>
-      <li><strong>Cruce fila por fila con la base.</strong> El resultado del script se compara año por año con <code>gran_ciclo_hebreo.db</code>: fecha hebrea, fecha civil, día de la semana, ciclo, posición y longitud del año. Para Miketz: 6.004 filas, 0 discrepancias.</li>
+      <li><strong>Cruce fila por fila con la base.</strong> El resultado del script se compara año por año con <code>gran_ciclo_hebreo.db</code>: fecha hebrea, fecha civil, día de la semana, ciclo, posición y longitud del año. Para Miketz: 6.004 filas, 0 discrepancias; para Vayigash, también.</li>
       <li><strong>Contraste con el año en curso.</strong> La fecha de la semana, la lectura, la haftará y los horarios se comprueban contra <a href="https://www.hebcal.com/">Hebcal</a>, un calendario de terceros.</li>
     </ol>
     <p>La base, además, pasó en septiembre de 2026 una auditoría completa contra otra implementación escrita desde cero: coinciden los 6.004 años en inicio, longitud, tipo, ciclo y posición, y la secuencia de 2.192.942 días es continua, sin huecos ni duplicados. Los defectos que encontró aquella auditoría, y los de la revisión de octubre, estaban alrededor del núcleo, nunca en él; están descritos en <a href="/acerca/#gran-ciclo">Acerca</a>.</p>
@@ -248,6 +262,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="tabla-wrap"><table>
       <tr><th>Parashá</th><th>Qué se calcula</th><th>Archivos</th></tr>
       <tr><td><a href="/parasha/miketz-5787/">Miketz 5787</a></td><td>fecha de Miketz y día de Janucá en los 6.004 años; los 7 + 7 años de Yosef</td><td><a href="/datos/miketz-5787/miketz-6004-anos.csv">miketz-6004-anos.csv</a> · <a href="/datos/miketz-5787/proyeccion-yosef.csv">proyeccion-yosef.csv</a> · <a href="/datos/miketz-5787/reproducir.py">reproducir.py</a></td></tr>
+      <tr><td><a href="/parasha/vayigash-5787/">Vayigash 5787</a></td><td>fecha de Vayigash en los 6.004 años; día de la semana del 10 de Tevet (nunca en Shabat) y de los otros tres ayunos fijos (nunca en viernes)</td><td><a href="/datos/vayigash-5787/vayigash-6004-anos.csv">vayigash-6004-anos.csv</a> · <a href="/datos/vayigash-5787/reproducir.py">reproducir.py</a></td></tr>
     </table></div>
     <p class="nota">Las entregas anteriores a Miketz 5787 se calcularon con el mismo método, pero se publicaron antes de que existiera esta sección y no traen paquete de datos.</p>
   </section>
