@@ -12,7 +12,7 @@
 #
 # Autenticación sin archivo de llave: gcloud pide un token de 1 h «suplantando»
 # a la cuenta de servicio zl-search-console del proyecto elegido. Esa cuenta
-# debe figurar como Propietario en la propiedad sc-domain:zoharlatinoamerica.site
+# debe figurar como usuario Completo (o propietario) en la propiedad sc-domain:zoharlatinoamerica.site
 # (paso manual de --configurar, cuenta zoharlatinoamerica@gmail.com).
 set -euo pipefail
 # La configuración global de gcloud de esta PC fija un quota_project de otro
@@ -69,9 +69,11 @@ Cuenta de servicio lista: $SA
 Falta un paso a mano (2 minutos):
   1. Abre https://search.google.com/search-console/users?resource_id=$SITE_ENC
      con la cuenta zoharlatinoamerica@gmail.com.
-  2. «Agregar usuario» → pega: $SA
-  3. Permiso: Propietario → Agregar.
-  4. Comprueba: ./search-console.sh --estado
+  2. Espera ~10 min (una cuenta de servicio recién creada da «correo no encontrado»).
+  3. «Agregar usuario» → pega: $SA → permiso «Completo» → Agregar.
+     Si insiste en «correo no encontrado»: menú ⋮ → «Administrar propietarios
+     de la propiedad» → «Agregar propietario» → la misma dirección.
+  4. Comprueba: ./search-console.sh
 EOF
   exit 0
 fi
@@ -86,7 +88,7 @@ if [ "${1:-}" != "--estado" ]; then
   for s in "${SITEMAPS[@]}"; do
     code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT "${H[@]}" "$API/$(enc "$s")")
     echo "reenviado $s → HTTP $code"
-    [ "$code" = "204" ] || [ "$code" = "200" ] || { echo "FALLA (403 = la cuenta de servicio no es Propietario en Search Console)" >&2; exit 1; }
+    [ "$code" = "204" ] || [ "$code" = "200" ] || { echo "FALLA (403 = la cuenta de servicio aún no es usuario Completo en Search Console)" >&2; exit 1; }
   done
   for s in "${VIEJOS[@]}"; do
     code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${H[@]}" "$API/$(enc "$s")")
