@@ -11,13 +11,33 @@
 #   ./search-console.sh --configurar    → UNA vez, el dueño: crea la cuenta de servicio
 #
 # Autenticación sin archivo de llave: gcloud pide un token de 1 h «suplantando»
-# a la cuenta de servicio zl-search-console (proyecto tikunframework). Esa cuenta
+# a la cuenta de servicio zl-search-console del proyecto elegido. Esa cuenta
 # debe figurar como Propietario en la propiedad sc-domain:zoharlatinoamerica.site
 # (paso manual de --configurar, cuenta zoharlatinoamerica@gmail.com).
 set -euo pipefail
 
-ACCOUNT="${GCLOUD_ACCOUNT:-aleftiendaenlinea@gmail.com}"
-PROJECT="tikunframework"
+# Cuenta y proyecto de Google Cloud: en .search-console.env (git-ignorado; este
+# repo es público y no debe llevar correos). Formato:
+#   GCLOUD_ACCOUNT=tu-cuenta@gmail.com
+#   GCP_PROJECT=id-del-proyecto
+# --configurar lo crea la primera vez.
+CONF="$(dirname "$0")/.search-console.env"
+[ -f "$CONF" ] && . "$CONF"
+ACCOUNT="${GCLOUD_ACCOUNT:-}"
+PROJECT="${GCP_PROJECT:-}"
+if [ -z "$ACCOUNT" ] || [ -z "$PROJECT" ]; then
+  if [ "${1:-}" = "--configurar" ]; then
+    echo "Cuentas de Google con sesión en gcloud:"; gcloud auth list --format="value(account)" | sed 's/^/  /'
+    read -r -p "¿Con qué cuenta de Google? (si no está en la lista, se abrirá el navegador): " ACCOUNT
+    gcloud auth list --format="value(account)" | grep -qx "$ACCOUNT" || gcloud auth login "$ACCOUNT"
+    read -r -p "ID de un proyecto de Google Cloud de esa cuenta (o uno nuevo, p. ej. zoharlatinoamerica-sc): " PROJECT
+    gcloud projects describe "$PROJECT" --account="$ACCOUNT" >/dev/null 2>&1 \
+      || gcloud projects create "$PROJECT" --name="Zohar Latinoamerica" --account="$ACCOUNT"
+    printf 'GCLOUD_ACCOUNT=%s\nGCP_PROJECT=%s\n' "$ACCOUNT" "$PROJECT" > "$CONF"
+  else
+    echo "FALLA: falta $CONF. Corre primero ./search-console.sh --configurar" >&2; exit 1
+  fi
+fi
 SA="zl-search-console@${PROJECT}.iam.gserviceaccount.com"
 SITE="sc-domain:zoharlatinoamerica.site"
 SITE_ENC="sc-domain%3Azoharlatinoamerica.site"
@@ -55,7 +75,7 @@ fi
 TOKEN=$(gcloud auth print-access-token --account="$ACCOUNT" \
           --impersonate-service-account="$SA" \
           --scopes=https://www.googleapis.com/auth/webmasters 2>/dev/null) \
-  || { echo "FALLA: sin token. ¿Corriste ./search-console.sh --configurar?" >&2; exit 1; }
+  || { echo "FALLA: sin token. ¿Corriste ./search-console.sh --configurar y terminó bien?" >&2; exit 1; }
 H=(-H "Authorization: Bearer $TOKEN")
 
 if [ "${1:-}" != "--estado" ]; then
