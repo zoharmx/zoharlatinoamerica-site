@@ -15,6 +15,10 @@
 # debe figurar como Propietario en la propiedad sc-domain:zoharlatinoamerica.site
 # (paso manual de --configurar, cuenta zoharlatinoamerica@gmail.com).
 set -euo pipefail
+# La configuración global de gcloud de esta PC fija un quota_project de otro
+# producto (tikunframework); con otra cuenta eso da USER_PROJECT_DENIED. Aquí
+# se ignora: cuota del cliente de gcloud (LEGACY).
+export CLOUDSDK_BILLING_QUOTA_PROJECT=LEGACY
 
 # Cuenta y proyecto de Google Cloud: en .search-console.env (git-ignorado; este
 # repo es público y no debe llevar correos). Formato:
