@@ -42,10 +42,22 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    referencia para buscadores e IA; ver SEO.md).
    Commit + push a `main` (deploy automático) + verificación con curl.
    Después del deploy, en este orden: `./generar-sitemap.sh` (el propio
-   commit mueve los `lastmod`), `./indexnow.sh`, y **reenviar el sitemap en
-   Search Console** — Google no lo relee solo: el 28-ago-2026 llevaba 41
-   días sin releerse y había descubierto 4 de 11 URLs.
+   commit mueve los `lastmod`), `./indexnow.sh` y `./search-console.sh`
+   (reenvía por API los sitemaps del portal y del calendario y muestra cuándo
+   los leyó Google) — Google no relee el sitemap solo: el 28-ago-2026 llevaba
+   41 días sin releerse y había descubierto 4 de 11 URLs. Si el script falla
+   con 403, la cuenta de servicio aún no es Propietario: avisar al humano
+   (`./search-console.sh --configurar`, desde el 20-dic-2026). La «solicitud
+   de indexación» de una URL suelta no tiene API legítima: queda opcional y
+   manual.
 4. Registrar la entrega en EXPERIMENT_LOG.md.
+5. **Comentarios:** leer `respaldos/vps/revision-comentarios.json` del repo Zivug (lo
+   trae cada día la tarea de Windows «Zivug - traer respaldos del VPS»).
+   Informar al humano de los **retenidos** por el filtro automático (motivo
+   probable y si parecen legítimos, para liberarlos con `/admin/<id>/mostrar`)
+   y de cualquier comentario visible que no debería estarlo. Si el archivo
+   tiene más de 2 días (`generado`), la tarea o el cron no están corriendo:
+   decirlo.
 
 ### Lo que hace el HUMANO (~45 min — checkpoint editorial OBLIGATORIO)
 1. **Revisar la doctrina y las fuentes** de la página pública y la guía

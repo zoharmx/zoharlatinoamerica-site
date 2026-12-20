@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Search Console por API: reenvía los sitemaps a Google tras cada entrega.
+# Es lo único de Search Console que Google permite automatizar para este tipo
+# de páginas: la «solicitud de indexación» de una URL suelta NO tiene API
+# legítima (la Indexing API es sólo para ofertas de empleo y transmisiones en
+# vivo; usarla para otra cosa viola sus términos). Reenviar el sitemap fue lo
+# que destrabó el descubrimiento en agosto de 2026 (SEO.md).
+#
+#   ./search-console.sh                 → reenvía los dos sitemaps y lista el estado
+#   ./search-console.sh --estado        → sólo lista el estado
+#   ./search-console.sh --configurar    → UNA vez, el dueño: crea la cuenta de servicio
+#
+# Autenticación sin archivo de llave: gcloud pide un token de 1 h «suplantando»
+# a la cuenta de servicio zl-search-console (proyecto tikunframework). Esa cuenta
+# debe figurar como Propietario en la propiedad sc-domain:zoharlatinoamerica.site
+# (paso manual de --configurar, cuenta zoharlatinoamerica@gmail.com).
+set -euo pipefail
+
+ACCOUNT="${GCLOUD_ACCOUNT:-aleftiendaenlinea@gmail.com}"
+PROJECT="tikunframework"
+SA="zl-search-console@${PROJECT}.iam.gserviceaccount.com"
+SITE="sc-domain:zoharlatinoamerica.site"
+SITE_ENC="sc-domain%3Azoharlatinoamerica.site"
+API="https://www.googleapis.com/webmasters/v3/sites/${SITE_ENC}/sitemaps"
+SITEMAPS=(
+  "https://zoharlatinoamerica.site/sitemap.xml"
+  "https://calendario.zoharlatinoamerica.site/sitemap.xml"
+)
+VIEJOS=("https://zoharlatinoamerica.site/sitemap.rss")   # 404 desde 2025: se retira
+
+enc() { python -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1],safe=""))' "$1"; }
+
+if [ "${1:-}" = "--configurar" ]; then
+  A=(--account="$ACCOUNT" --project="$PROJECT")
+  gcloud services enable searchconsole.googleapis.com iamcredentials.googleapis.com "${A[@]}"
+  gcloud iam service-accounts describe "$SA" "${A[@]}" >/dev/null 2>&1 \
+    || gcloud iam service-accounts create zl-search-console \
+         --display-name="Zohar Latinoamerica - Search Console (sitemap)" "${A[@]}"
+  gcloud iam service-accounts add-iam-policy-binding "$SA" \
+    --member="user:$ACCOUNT" --role=roles/iam.serviceAccountTokenCreator "${A[@]}" --format=none
+  cat <<EOF
+
+Cuenta de servicio lista: $SA
+
+Falta un paso a mano (2 minutos):
+  1. Abre https://search.google.com/search-console/users?resource_id=$SITE_ENC
+     con la cuenta zoharlatinoamerica@gmail.com.
+  2. «Agregar usuario» → pega: $SA
+  3. Permiso: Propietario → Agregar.
+  4. Comprueba: ./search-console.sh --estado
+EOF
+  exit 0
+fi
+
+TOKEN=$(gcloud auth print-access-token --account="$ACCOUNT" \
+          --impersonate-service-account="$SA" \
+          --scopes=https://www.googleapis.com/auth/webmasters 2>/dev/null) \
+  || { echo "FALLA: sin token. ¿Corriste ./search-console.sh --configurar?" >&2; exit 1; }
+H=(-H "Authorization: Bearer $TOKEN")
+
+if [ "${1:-}" != "--estado" ]; then
+  for s in "${SITEMAPS[@]}"; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' -X PUT "${H[@]}" "$API/$(enc "$s")")
+    echo "reenviado $s → HTTP $code"
+    [ "$code" = "204" ] || [ "$code" = "200" ] || { echo "FALLA (403 = la cuenta de servicio no es Propietario en Search Console)" >&2; exit 1; }
+  done
+  for s in "${VIEJOS[@]}"; do
+    code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE "${H[@]}" "$API/$(enc "$s")")
+    [ "$code" = "204" ] && echo "retirado $s (respondía 404)"
+  done
+fi
+
+echo "Estado en Search Console:"
+curl -s "${H[@]}" "$API" | python -c '
+import json,sys
+d=json.load(sys.stdin)
+if "error" in d: print("  FALLA:", d["error"].get("message")); sys.exit(1)
+for s in d.get("sitemap",[]):
+    c=sum(int(x.get("submitted",0)) for x in s.get("contents",[]))
+    g=lambda k,d="-": s.get(k,d)
+    print("  %s\n    enviado %s · leído %s · %d URLs · errores %s · avisos %s"
+          % (g("path"), g("lastSubmitted"), g("lastDownloaded"), c, g("errors",0), g("warnings",0)))
+'
