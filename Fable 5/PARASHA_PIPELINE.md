@@ -52,6 +52,13 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    el humano lo pida. La «solicitud de indexación» por URL no tiene API
    legítima.
 4. Registrar la entrega en EXPERIMENT_LOG.md.
+6. **Paquete de Facebook** (piloto de 4 semanas desde Vayeji 5787; diagnóstico
+   en EXPERIMENT_LOG, 20-dic-2026): `Fable 5/parasha/<slug>-<año>/facebook/` con
+   `FACEBOOK_<slug>_<año>.md` (pregunta, versículo, dato, Reel y publicación
+   larga; el enlace SIEMPRE en el primer comentario, nunca en el cuerpo) y las
+   tarjetas 1080×1350 de `generar_tarjetas.py` (Chrome headless; revisar cada PNG
+   antes de entregarlo). Mismo rigor: toda cita verificada y todo dato cruzado
+   contra la base de datos.
 5. **Comentarios:** leer `respaldos/vps/revision-comentarios.json` del repo Zivug (lo
    trae cada día la tarea de Windows «Zivug - traer respaldos del VPS»).
    Informar al humano de los **retenidos** por el filtro automático (motivo

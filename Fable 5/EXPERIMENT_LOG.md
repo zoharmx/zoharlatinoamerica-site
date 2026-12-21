@@ -1379,3 +1379,19 @@ clasificación, la secuencia de años de la proyección y la reproducibilidad.
    Vayetzé, Vayishlaj, Vayeshev, Miketz y Vayigash.
 5. Vayeji 5787 (26 dic, 16 de Tevet; cierra Bereshit): pedirla **el lunes 21
    de diciembre**.
+
+## Facebook — diagnóstico de la caída y piloto (20 dic 2026)
+
+Export de Meta Business Suite, 200 publicaciones (nov 2024 → 12 dic 2026).
+Nov–dic 2024: 85 publicaciones (55 reels), 1.648 compartidos. 2026 completo: 34
+publicaciones, 84 compartidos, y meses enteros sin publicar (mar–may y ago).
+El mismo tema (la lección del Zohar de la parashá) tuvo 54–76 compartidos por
+publicación en ene–feb 2025; las parashot de 2026 tienen ~2. Causas: frecuencia,
+abandono de reels y video, enlace externo en el cuerpo y primera línea académica.
+La portada del sitio queda descartada como causa: los clics de Facebook al sitio son
+0–4 al mes. Meta cambió las «visualizaciones» en 2025, así que la comparación se
+hace con compartidos e interacciones.
+
+Piloto de 4 semanas desde Vayeji: 4–5 publicaciones por semana derivadas de cada
+parashá, enlace en el primer comentario. Medir con un nuevo export el 18-ene-2027.
+
