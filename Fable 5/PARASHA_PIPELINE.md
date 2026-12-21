@@ -42,14 +42,15 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    referencia para buscadores e IA; ver SEO.md).
    Commit + push a `main` (deploy automático) + verificación con curl.
    Después del deploy, en este orden: `./generar-sitemap.sh` (el propio
-   commit mueve los `lastmod`), `./indexnow.sh` y `./search-console.sh`
-   (reenvía por API los sitemaps del portal y del calendario y muestra cuándo
-   los leyó Google) — Google no relee el sitemap solo: el 28-ago-2026 llevaba
-   41 días sin releerse y había descubierto 4 de 11 URLs. Si el script falla
-   con 403, la cuenta de servicio aún no es Propietario: avisar al humano
-   (`./search-console.sh --configurar`, desde el 20-dic-2026). La «solicitud
-   de indexación» de una URL suelta no tiene API legítima: queda opcional y
-   manual.
+   commit mueve los `lastmod`) y `./indexnow.sh`. **Search Console es manual**
+   y va en el resumen final al humano, siempre: Sitemaps → reenviar
+   `sitemap.xml` (1 min) — Google no lo relee solo: el 28-ago-2026 llevaba 41
+   días sin releerse y había descubierto 4 de 11 URLs. La automatización por
+   API (`./search-console.sh`) se intentó el 20-dic-2026 y quedó INACTIVA:
+   Search Console rechaza la cuenta de servicio («correo no encontrado») por
+   las dos vías (Añadir usuario y Agregar propietario). No reintentar sin que
+   el humano lo pida. La «solicitud de indexación» por URL no tiene API
+   legítima.
 4. Registrar la entrega en EXPERIMENT_LOG.md.
 5. **Comentarios:** leer `respaldos/vps/revision-comentarios.json` del repo Zivug (lo
    trae cada día la tarea de Windows «Zivug - traer respaldos del VPS»).

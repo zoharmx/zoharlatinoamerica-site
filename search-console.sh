@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+# ESTADO (20-dic-2026): INACTIVO. Search Console rechazó la cuenta de servicio
+# («correo no encontrado») en «Añadir usuario» y en «Agregar propietario»; el
+# sitemap se reenvía a mano (PARASHA_PIPELINE.md, paso 3). Se conserva por si
+# Google cambia o se opta por OAuth con la cuenta de marca.
 # Search Console por API: reenvía los sitemaps a Google tras cada entrega.
 # Es lo único de Search Console que Google permite automatizar para este tipo
 # de páginas: la «solicitud de indexación» de una URL suelta NO tiene API
