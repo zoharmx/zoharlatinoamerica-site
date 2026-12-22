@@ -1395,3 +1395,53 @@ hace con compartidos e interacciones.
 Piloto de 4 semanas desde Vayeji: 4–5 publicaciones por semana derivadas de cada
 parashá, enlace en el primer comentario. Medir con un nuevo export el 18-ene-2027.
 
+
+## Vayeji 5787 — entregada el lunes 21 dic 2026 (5 días antes del Shabat)
+
+`/parasha/vayechi-5787/` — «Vayeji: la parashá cerrada». 16 de Tevet 5787,
+Shabat Jazak, cierra Bereshit. Bereshit 47:28–50:26 · Haftará Melajim I 2:1–12.
+
+Verificado:
+- Hebcal (3995465): lectura, haftará, velas 17:39, havdalá 18:35.
+- Base: 16 Tevet 5787 = JDN astr. 2461401, Shabat, ciclo #305, posición 11,
+  bisiesto, luna gibosa menguante, mazal Gdí.
+- Sefaria, con el hebreo/arameo: Bereshit 37:2, 47:28–31, 48:10, 48:14–20,
+  49:1, 49:8–10, 49:33, 50:15–21, 50:24–26; Shemot 3:16, 33:20; Rashi 47:28,
+  47:29, 47:31, 48:14, 48:20, 49:1, 49:33, 50:19, 50:21; Zohar Vayejí 1:1–1:2;
+  Pesajim 56a (Reish Lakish y la mishná de Jericó); Taanit 5b; Yirmiyahu 30:10;
+  Melajim I 2:1–12. Bereshit Rabá 96:1 verificado el 20 dic.
+- Sólo aquí: `datos/vayechi-5787/reproducir.py` sale 0; CSV vs base 6.004
+  filas, 0 discrepancias (fecha hebrea y civil, Shabat, ciclo, posición, día
+  del 10 de Tevet). {11: 599, 12: 1.084, 13: 232, 14: 1.681, 16: 1.801, 18:
+  607}; nunca el 15 ni el 17. Un dato que adiviné mal (la próxima Vayeji tras
+  ayuno en viernes) lo atrapó el propio script: es 5795, no 5798.
+- Notas de traducción: el inglés de Sefaria del Zohar Vayejí 1:1 añade
+  «Jacob's»; Rashi 47:29 trae entre paréntesis las edades (Yitzjak 180,
+  Yaakov 147, David 70), «algunas ediciones añaden» según la traducción.
+
+Paquete: página, guía de miembros (4 pasajes sólo en la guía), guion de video,
+newsletter, paquete de Facebook y, por primera vez, `PARA_EL_AGENTE_META.txt`
+para el agente de Meta (Muse), con sus instrucciones permanentes en
+`Fable 5/meta-agente/`.
+
+Estado de la casa el 21 dic: comentarios sin retenidos (1 visible, «Shalom»);
+respaldo del VPS del 21 traído a las 21:57 del 20; el certificado de
+`api.zoharlatinoamerica.site` ya se renovó (vence 20-mar-2027).
+
+### Boletín: por qué no se distribuye
+Las suscripciones llegan por FormSubmit a la bandeja de zoharlatinoamerica@gmail.com
+y el envío dependía de que el humano juntara a mano los correos en Gmail cada
+semana: nunca se hizo. La lista existe sólo en esa bandeja. Plan: (1) el humano
+reconecta el conector de Gmail en Claude Code con esa cuenta; (2) cada semana el
+agente cuenta los suscriptores desde los correos de FormSubmit y deja un
+**borrador** con el boletín y los suscriptores en CCO; el humano sólo pulsa
+«Enviar». Pasar a Brevo/MailerLite cuando la lista pase de ~50.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Vayeji.
+2. Search Console: reenviar `sitemap.xml`.
+3. Pegar `Fable 5/meta-agente/INSTRUCCIONES_PERMANENTES.md` en el agente una vez
+   y pasarle `PARA_EL_AGENTE_META.txt` (la primera publicación es hoy a las 19:00).
+4. Reconectar Gmail (`/mcp`) para resolver el boletín.
+5. Newsletter jueves 24 en la mañana; video cuando se pueda.
+6. Shemot 5787 (2 ene 2027, 23 de Tevet): pedirla el lunes 28 de diciembre.

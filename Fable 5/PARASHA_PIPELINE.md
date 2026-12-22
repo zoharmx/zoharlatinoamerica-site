@@ -59,6 +59,15 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    tarjetas 1080×1350 de `generar_tarjetas.py` (Chrome headless; revisar cada PNG
    antes de entregarlo). Mismo rigor: toda cita verificada y todo dato cruzado
    contra la base de datos.
+   **Agente de Meta (Muse), desde Vayeji 5787:** el humano le entrega el paquete
+   para que lo distribuya y modere. Al final de este paso correr
+   `python "Fable 5/meta-agente/generar_para_agente.py" "Fable 5/parasha/<slug>-<año>/facebook"`,
+   que escribe `PARA_EL_AGENTE_META.txt` (una ficha por publicación, texto plano;
+   sale con 1 si falta una hora o una imagen). Las reglas fijas del agente están
+   en `Fable 5/meta-agente/INSTRUCCIONES_PERMANENTES.md`: si cambia un precio,
+   un enlace o una regla, actualizarlas y avisar al humano de que las vuelva a
+   pegar. Cada lunes el agente le da al humano un informe; pedírselo y usarlo
+   para ajustar el paquete siguiente.
 5. **Comentarios:** leer `respaldos/vps/revision-comentarios.json` del repo Zivug (lo
    trae cada día la tarea de Windows «Zivug - traer respaldos del VPS»).
    Informar al humano de los **retenidos** por el filtro automático (motivo
@@ -123,7 +132,8 @@ preguntas buenas, responderlas en la entrega siguiente o en la guía.
 | 5 dic 2026 | **Vayeshev** ✅ | 25 de Kislev, **Janucá I en Shabat**, Shabat Mevarjim Tevet — entregada el 3 dic (2 días antes) en `/parasha/vayeshev-5787/`; Bereshit 37:1–40:23 + Bamidbar 7:1–17 · Haftará Zejariá 2:14–4:7; «la chispa y el pozo»; sólo aquí: Vayeshev cae en Janucá exactamente en los 1.715 años con RH en Shabat (mismo conjunto, año por año); dos Shabatot de Janucá en 1.108/6.004, la vez anterior hace 17 años (5770); los 17+17 años de Yaakov con el calendario fijo: 6.232 vs 6.202 días (un mes intercalado) |
 | 12 dic 2026 | **Miketz** ✅ | 2 de Tevet, **Janucá VIII en Shabat** — entregada el 11 dic (víspera) en `/parasha/miketz-5787/`; Bereshit 41:1–44:17 + Bamidbar 7:54–8:4 · Haftará Melajim I 7:40–50 (Meguilá 31a; SA OJ 684:2); «el fin del olvido»; sólo aquí: Miketz cae en Janucá en 5.397/6.004 años (fuera sólo el 4 de Tevet, 607), nunca el día V; día VIII en 1.108 (5787 y 5788); abundancia y hambre proyectadas = 2.569 días cada una (367 semanas) |
 | 19 dic 2026 | **Vayigash** ✅ | 9 de Tevet, víspera del ayuno del 10 de Tevet (domingo 20) — entregada el 16 dic (3 días antes) en `/parasha/vayigash-5787/`; Bereshit 44:18–47:27 · Haftará Yejezkel 37:15–28 (Hebcal); «cuando los reyes se acercan»; sólo aquí: el 10 de Tevet nunca cae en Shabat ni en lunes (0/6.004) y es el único de los cuatro ayunos que cae en viernes (1.206; 3 de Tishrei, 17 de Tamuz y 9 de Av: 0), confirmando a Abudraham (Beit Yosef OJ 550); Vayigash en la víspera del ayuno en 1.801 años; datos en `/datos/vayigash-5787/` |
-| 26 dic 2026 | **Vayeji** | 16 de Tevet — Bereshit 47:28–50:26 · Haftará Melajim I 2:1–12 (Hebcal). **Siguiente entrega.** Slug `vayechi-5787`; cierra el libro de Bereshit. Pedirla el lunes 21 dic |
+| 26 dic 2026 | **Vayeji** ✅ | 16 de Tevet, Shabat Jazak — entregada el lunes 21 dic (5 días antes) en `/parasha/vayechi-5787/`; Bereshit 47:28–50:26 · Haftará Melajim I 2:1–12 (Hebcal); «la parashá cerrada»; sólo aquí: Vayeji nunca cae el 15 ni el 17 de Tevet (exigirían el 10 de Tevet en lunes o en Shabat), el 16 es la fecha más frecuente (1.801/6.004), 599 años al día siguiente del ayuno en viernes; datos en `/datos/vayechi-5787/`; primera semana del agente de Meta |
+| 2 ene 2027 | **Shemot** | 23 de Tevet, Shabat Mevarjim Shevat — Shemot 1:1–6:1 · Haftará Yeshayahu 27:6–28:13; 29:22–23 (sefaradí: Yirmiyahu 1:1–2:3) (Hebcal). **Siguiente entrega.** Slug `shemot-5787`; desde aquí la regla de la parashá deja de ser «n − 1 semanas» (uniones posibles: ver `/metodologia/`). Pedirla el lunes 28 dic |
 
 > **Lección de Nitzavim-Vayeilej (2 sep 2026):** `nueva-parasha.sh` usa `perl
 > -0pi`, que **no falla cuando la regex no casa**. Con ficheros en CRLF, las

@@ -40,7 +40,7 @@ Por eso la larga sale temprano. Midamos y ajustemos.
 >
 > «Reúnanse, y les diré lo que les sucederá al final de los días.» (Bereshit 49:1)
 >
-> Cuenta el Talmud que en ese momento la Presencia Divina se apartó de él. Yaakov temió que uno de sus hijos no fuera digno, como Ishmael con Avraham o Esav con Itzjak. Sus hijos le respondieron: «Shemá Israel, el Eterno es nuestro Dios, el Eterno es Uno»: así como en tu corazón hay un solo Dios, en el nuestro también. Y Yaakov respondió: «Baruj shem kevod maljutó leolam vaed».
+> Cuenta el Talmud que en ese momento la Presencia Divina se apartó de él. Yaakov temió que uno de sus hijos no fuera digno, como Ishmael con Avraham o Esav con Yitzjak. Sus hijos le respondieron: «Shemá Israel, el Eterno es nuestro Dios, el Eterno es Uno»: así como en tu corazón hay un solo Dios, en el nuestro también. Y Yaakov respondió: «Baruj shem kevod maljutó leolam vaed».
 >
 > Moshé no escribió esa frase en la Torá, pero Yaakov la dijo. Por eso, enseña el Talmud, la decimos en voz baja.
 >
@@ -63,7 +63,7 @@ Por eso la larga sale temprano. Midamos y ajustemos.
 > #CalendarioHebreo #GranCiclo #Vayeji #ZoharLatinoamérica
 
 **PRIMER COMENTARIO:**
-> Cómo se calcula, con el método completo: https://zoharlatinoamerica.site/metodologia/
+> El cálculo, con los datos para comprobarlo tú mismo: https://zoharlatinoamerica.site/parasha/vayechi-5787/ (recuadro «sólo aquí»)
 
 ---
 
@@ -139,4 +139,5 @@ Grábalo con el celular en vertical, con buena luz frente a ti. Si no se graba, 
 - Pesajim 56a: Reish Lakish, el temor de Yaakov (Ishmael, Esav), el Shemá de los hijos, el «Baruj shem» y «הִתְקִינוּ שֶׁיְּהוּ אוֹמְרִים אוֹתוֹ בַּחֲשַׁאי».
 - Zohar, Vayejí 1:1, traducido del arameo: «לִבָּא חָמָא בִּנְבוּאָה, בְּמִצְרַיִם, דִּיהוֹן בְּנוֹהִי בְּכַמָּה גַּלָּוון, עַד הָכָא ועַד עִדָּנָא דְּקֵץ מְשִׁיחָא». El inglés de Sefaria añade «Jacob's»; el arameo dice sólo «el corazón».
 - **Dato:** Vayeji = Vayigash + 7 días, a partir del CSV de `datos/vayigash-5787/`. Cruzado año por año contra `gran_ciclo_hebreo.db` (Shabat y mes de Tevet): **0 discrepancias**. Resultado: {11: 599, 12: 1.084, 13: 232, 14: 1.681, 16: 1.801, 18: 607}; el 15 y el 17, nunca. La explicación del 17: si fuera Shabat, el 10 de Tevet también lo sería, y eso no ocurre en ninguno de los 6.004 años.
-- **Pendiente para la página del lunes:** titularla «Vayeji: la parashá cerrada», para que coincida con la tarjeta del viernes, y reproducir el dato en `datos/vayechi-5787/`.
+- **Página publicada el lunes 21** como «Vayeji: la parashá cerrada»; el dato se reproduce en `datos/vayechi-5787/` (0 discrepancias con la base).
+- **Para el agente de Meta:** `PARA_EL_AGENTE_META.txt`, generado con `Fable 5/meta-agente/generar_para_agente.py`.
