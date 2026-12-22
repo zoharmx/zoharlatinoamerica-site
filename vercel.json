@@ -8,8 +8,8 @@
       "destination": "https://zoharlatinoamerica.site/$1",
       "statusCode": 301
     },
-    { "source": "/parasha", "destination": "/parasha/vayigash-5787/", "permanent": false },
-    { "source": "/parasha/", "destination": "/parasha/vayigash-5787/", "permanent": false },
+    { "source": "/parasha", "destination": "/parasha/vayechi-5787/", "permanent": false },
+    { "source": "/parasha/", "destination": "/parasha/vayechi-5787/", "permanent": false },
     { "source": "/sefarad", "destination": "/ensayo/", "permanent": true },
     { "source": "/sefarad/", "destination": "/ensayo/", "permanent": true },
     { "source": "/sefarad-pardes-invertido", "destination": "/ensayo/", "permanent": true },
