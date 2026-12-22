@@ -84,8 +84,13 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    imágenes sintéticas: marcar "contenido alterado o sintético" al subir.
 3. **Publicar el video** jueves o viernes AM + pegar descripción y comentario
    fijado del guion.
-4. **Enviar la newsletter** (hoy: Gmail manual a la lista de FormSubmit;
-   migrar a Brevo/MailerLite cuando la lista pase de ~50 correos).
+4. **Enviar la newsletter.** Desde Vayeji 5787: el agente deja
+   `BOLETIN_para_pegar.txt` (texto plano) en la carpeta de la parashá; el humano
+   se lo pasa a **Grok**, que tiene acceso al Gmail de la escuela, con
+   `Fable 5/grok/INSTRUCCIONES_BOLETIN.md`. Grok arma la lista desde los
+   correos de FormSubmit y deja un BORRADOR con los suscriptores en CCO; el
+   humano lo revisa y lo envía. (El conector de Gmail de Claude no mantiene la
+   sesión, dic-2026.) Migrar a Brevo cuando la lista pase de ~50 correos.
 5. **Enviar la guía a los miembros** (correo a la lista de suscriptores de
    Stripe: Dashboard → Clientes → filtrar suscripción activa).
 
