@@ -99,24 +99,15 @@ Grábalo con el celular en vertical, con buena luz frente a ti. Si no se graba, 
 
 > Hay una parashá que la Torá escribió casi sin respirar.
 >
-> Esta semana cerramos Bereshit con Vayeji, y empieza de un modo único: en el rollo de la Torá, entre una parashá y otra queda un espacio en blanco, pero antes de Vayeji apenas hay el hueco de una letra. El Midrash pregunta: «¿Por qué esta parashá es la más cerrada de todas las parashot de la Torá?». Y responde tres veces (Bereshit Rabá 96:1):
+> Esta semana cerramos Bereshit con Vayeji. En el rollo de la Torá, entre una parashá y otra queda un espacio en blanco; antes de Vayeji, apenas el hueco de una letra. El Midrash da tres razones (Bereshit Rabá 96:1):
 >
-> 1️⃣ Porque cuando murió Yaakov empezó la esclavitud en Egipto. Rashi lo explica así: se cerraron los ojos y el corazón de Israel por el sufrimiento.
+> 1️⃣ Con la muerte de Yaakov empezó la esclavitud en Egipto: se cerraron los ojos y el corazón de Israel.
+> 2️⃣ Yaakov quiso revelar a sus hijos el final de los días, y se le cerró.
+> 3️⃣ Dios le cerró todas las aflicciones: sus últimos diecisiete años, junto a Yosef, fueron años sin sufrimiento.
 >
-> 2️⃣ Porque Yaakov quiso revelar a sus hijos el final de los días, y ese final se le cerró.
+> La misma palabra, «cerrada», dice el dolor que empieza y el dolor que termina.
 >
-> 3️⃣ Porque Dios le cerró todas las aflicciones del mundo. Después de una vida de huidas, engaños y duelos, los últimos diecisiete años de Yaakov, en Egipto y junto a Yosef, fueron años sin sufrimiento.
->
-> La misma palabra, «cerrada», significa a la vez el dolor que empieza y el dolor que termina.
->
-> El Zohar abre esta parashá con una línea estremecedora: «El corazón vio en profecía, en Egipto, que sus hijos estarían en muchos exilios, hasta aquí y hasta el tiempo del fin del Mashíaj» (Zohar, Vayejí 1:1). Yaakov vivió sus años más tranquilos sabiendo lo que venía para sus hijos.
->
-> En el comentario de esta semana:
-> 📜 Los diecisiete años de Yaakov en Egipto
-> 🤫 La frase del Shemá que no escribió Moshé
-> 📊 Por qué Vayeji nunca cae el 17 de Tevet: un dato calculado sobre 6.004 años
->
-> Y al terminar el libro, como al terminar cada libro de la Torá, decimos juntos: Jazak, jazak venitjazek. Sé fuerte, sé fuerte, y nos fortaleceremos.
+> Al terminar el libro decimos juntos: Jazak, jazak venitjazek. Sé fuerte, sé fuerte, y nos fortaleceremos.
 >
 > 🕯️ Velas en Monterrey: 17:39. Shabat Shalom.
 >
@@ -127,6 +118,37 @@ Grábalo con el celular en vertical, con buena luz frente a ti. Si no se graba, 
 **PRIMER COMENTARIO:**
 > 📖 El comentario completo de Vayeji: https://zoharlatinoamerica.site/parasha/vayechi-5787/
 > 🎓 La guía de estudio de la semana para miembros (5 USD/mes): https://buy.stripe.com/cNi14nalYbms2Bb9od2cg01
+
+**Versión extendida** (1.735 caracteres; sólo si la publicas tú a mano desde Facebook, porque la herramienta del agente admite 1.024 por texto):
+
+```
+Hay una parashá que la Torá escribió casi sin respirar.
+
+Esta semana cerramos Bereshit con Vayeji, y empieza de un modo único: en el rollo de la Torá, entre una parashá y otra queda un espacio en blanco, pero antes de Vayeji apenas hay el hueco de una letra. El Midrash pregunta: «¿Por qué esta parashá es la más cerrada de todas las parashot de la Torá?». Y responde tres veces (Bereshit Rabá 96:1):
+
+1️⃣ Porque cuando murió Yaakov empezó la esclavitud en Egipto. Rashi lo explica así: se cerraron los ojos y el corazón de Israel por el sufrimiento.
+
+2️⃣ Porque Yaakov quiso revelar a sus hijos el final de los días, y ese final se le cerró.
+
+3️⃣ Porque Dios le cerró todas las aflicciones del mundo. Después de una vida de huidas, engaños y duelos, los últimos diecisiete años de Yaakov, en Egipto y junto a Yosef, fueron años sin sufrimiento.
+
+La misma palabra, «cerrada», significa a la vez el dolor que empieza y el dolor que termina.
+
+El Zohar abre esta parashá con una línea estremecedora: «El corazón vio en profecía, en Egipto, que sus hijos estarían en muchos exilios, hasta aquí y hasta el tiempo del fin del Mashíaj» (Zohar, Vayejí 1:1). Yaakov vivió sus años más tranquilos sabiendo lo que venía para sus hijos.
+
+En el comentario de esta semana:
+📜 Los diecisiete años de Yaakov en Egipto
+🤫 La frase del Shemá que no escribió Moshé
+📊 Por qué Vayeji nunca cae el 17 de Tevet: un dato calculado sobre 6.004 años
+
+Y al terminar el libro, como al terminar cada libro de la Torá, decimos juntos: Jazak, jazak venitjazek. Sé fuerte, sé fuerte, y nos fortaleceremos.
+
+🕯️ Velas en Monterrey: 17:39. Shabat Shalom.
+
+El comentario completo, gratis, en el primer comentario 👇
+
+#ParasháVayeji #Bereshit #Zohar #Torá #ZoharLatinoamérica
+```
 
 ---
 

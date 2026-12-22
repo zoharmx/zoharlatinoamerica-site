@@ -63,7 +63,7 @@ siguiente). Duración total del humano: **~45 min/semana**. Del agente: 1 sesió
    para que lo distribuya y modere. Al final de este paso correr
    `python "Fable 5/meta-agente/generar_para_agente.py" "Fable 5/parasha/<slug>-<año>/facebook"`,
    que escribe `PARA_EL_AGENTE_META.txt` (una ficha por publicación, texto plano;
-   sale con 1 si falta una hora o una imagen). Las reglas fijas del agente están
+   sale con 1 si falta una hora o una imagen, o si un texto o primer comentario pasa de 1.024 caracteres: la herramienta del agente no admite más, y el agente no recorta. Escribir cada publicación dentro de ese límite; una versión extendida puede ir aparte, en un bloque de código, para que la publique el humano a mano). Las reglas fijas del agente están
    en `Fable 5/meta-agente/INSTRUCCIONES_PERMANENTES.md`: si cambia un precio,
    un enlace o una regla, actualizarlas y avisar al humano de que las vuelva a
    pegar. Cada lunes el agente le da al humano un informe; pedírselo y usarlo

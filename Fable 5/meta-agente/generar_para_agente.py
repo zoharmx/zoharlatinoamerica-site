@@ -10,11 +10,20 @@ bloques «> …», el «**PRIMER COMENTARIO:**» opcional) y la tabla
 «| Día | Hora sugerida | Imagen | Formato |». Escribe PARA_EL_AGENTE_META.txt
 en la misma carpeta: una ficha por publicación, sin Markdown, lista para
 copiar y pegar. Sale con 1 si una sección no tiene hora o una imagen citada
-no existe, para no entregar un paquete roto.
+no existe, o si un texto pasa de LIMITE caracteres (la herramienta del agente
+de Meta admite 1.024 por texto; se cuenta en unidades UTF-16, como Facebook),
+para no entregar un paquete roto.
 """
 import pathlib
 import re
 import sys
+
+LIMITE = 1024
+
+
+def largo(t):
+    return len(t.encode("utf-16-le")) // 2
+
 
 carpeta = pathlib.Path(sys.argv[1])
 md = next(carpeta.glob("FACEBOOK_*.md"))
@@ -57,6 +66,9 @@ for s in secciones:
         publicacion = citas(texto_reel.group(1)) if texto_reel else publicacion
     if imagen and not imagen.startswith("(") and not (carpeta / imagen).exists():
         errores.append(f"falta la imagen {imagen}")
+    for nombre, t in (("texto", publicacion), ("primer comentario", comentario)):
+        if largo(t) > LIMITE:
+            errores.append(f"{encabezado.strip()}: el {nombre} tiene {largo(t)} caracteres (máximo {LIMITE})")
     fichas.append((encabezado.strip(), hora, imagen, formato, nota, publicacion, comentario))
 
 if errores:
@@ -70,7 +82,8 @@ sal = [f"PUBLICACIONES DE LA SEMANA — {titulo}", *lineas_cab, "",
 for n, (enc, hora, imagen, formato, nota, pub, com) in enumerate(fichas, 1):
     sal += ["=" * 70, f"PUBLICACIÓN {n}: {enc}",
             f"CUÁNDO: {enc.split('—')[0].strip()}, {hora}",
-            f"IMAGEN: {imagen or '(ninguna)'}", f"FORMATO: {formato}"]
+            f"IMAGEN: {imagen or '(ninguna)'}", f"FORMATO: {formato}",
+            f"LARGO DEL TEXTO: {largo(pub)} caracteres"]
     if nota:
         sal.append(f"ATENCIÓN: {nota}")
     sal += ["", "TEXTO:", pub, ""]
