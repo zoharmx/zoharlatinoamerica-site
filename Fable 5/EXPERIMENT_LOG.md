@@ -1445,3 +1445,50 @@ agente cuenta los suscriptores desde los correos de FormSubmit y deja un
 4. Reconectar Gmail (`/mcp`) para resolver el boletín.
 5. Newsletter jueves 24 en la mañana; video cuando se pueda.
 6. Shemot 5787 (2 ene 2027, 23 de Tevet): pedirla el lunes 28 de diciembre.
+
+
+## Shemot 5787 — entregada el lunes 28 dic 2026 (5 días antes del Shabat)
+
+`/parasha/shemot-5787/` — «Shemot: llamados por su nombre». 23 de Tevet 5787,
+Shabat Mevarjim Shevat, primer Shabat de Shovavim-Tat (año bisiesto).
+Shemot 1:1–6:1 · Haftará Yeshayahu 27:6–28:13; 29:22–23 (sefaradí Yirmiyahu 1:1–2:3).
+
+Verificado:
+- Hebcal (3995465): lectura, haftarot, molad de Shevat (jueves 23:55 + 5 p),
+  velas 17:44, havdalá 18:40; Vaerá 9 ene = Shabat Rosh Jódesh, haftará Yeshayahu 66.
+- Base: 23 Tevet 5787 = JDN astr. 2461408, Shabat, ciclo #305, posición 11,
+  bisiesto, luna menguante, mazal Gdí; 1 Shevat = Shabat 9 ene, mazal Dlí.
+- Sefaria, con el hebreo/arameo: Shemot 1:1–8, 1:12, 1:15–21, 2:1–3, 2:10–12,
+  2:23–25, 3:1–6, 3:11–15, 4:10–14, 5:1–2, 5:22–6:1; Rashi 1:1, 1:8, 1:12, 1:15,
+  1:21, 2:2, 2:11, 2:12, 2:25, 3:2, 3:12, 3:14, 3:15, 4:14, 6:1; Sotah 11a:6,
+  12a:16–18; Berajot 9b:6–7; Pesajim 50a:20–21; Vayikrá Rabá 1:3 (diez nombres,
+  Bat-Yah); Zohar Shemot 1:1–1:5, 3:14, 9:65, 24:233; Yeshayahu 27:6 con Rashi
+  («los que vinieron a Egipto»), 40:26; Yirmiyahu 1:4–9; Daniel 12:3; Magen
+  Avraham OJ 685 (Shovavim-Tat, ayuno de los jueves en año bisiesto).
+- Sólo aquí: `datos/shemot-5787/reproducir.py` sale 0; CSV vs base 6.004 filas,
+  0 discrepancias (fecha hebrea y civil, Shabat, ciclo, posición, bisiesto, día
+  del 1 de Shevat). {18: 599, 19: 1.084, 20: 232, 21: 1.681, 23: 1.801, 25: 607};
+  nunca el 22 ni el 24. Mi primera expectativa del 1 de Shevat en jueves (607)
+  era errónea: son 1.206 (Shemot el 18 y el 25); la atrapó el script.
+- Nota de traducción: Soncino traduce *zohar de-lá nahará* (Zohar Shemot 1:5)
+  como «la luz que no brilla por sí misma» y anota Maljut; el arameo dice
+  «que no alumbra».
+- Curiosidad sólo en la guía: en bisiestos Shemot nunca cae el 19; en comunes,
+  nunca el 20.
+
+Paquete: página, guía (4 pasajes sólo en la guía: Rashi 1:12, 2:12, 3:12, 4:14),
+guion, newsletter + `BOLETIN_para_pegar.txt` (envío miércoles 30), Facebook (4
+tarjetas revisadas) y `PARA_EL_AGENTE_META.txt` (475/598/743/94/856 caracteres).
+
+Estado de la casa el 28 dic: comentarios sin retenidos ni nuevos en 7 días;
+respaldo del VPS traído el 27 a las 22:05 (carpeta 2026-12-28); certificado de
+la API vence 20-mar-2027.
+
+### Pendiente del humano esta semana
+1. Checkpoint editorial de Shemot.
+2. Search Console: reenviar `sitemap.xml`.
+3. Pasar `PARA_EL_AGENTE_META.txt` al agente (la primera es hoy a las 19:00)
+   y pedirle el informe de la semana de Vayeji.
+4. Boletín vía Grok el miércoles 30 en la mañana.
+5. Vaerá 5787 (9 ene 2027, 1 de Shevat): pedirla el lunes 4 de enero.
+
