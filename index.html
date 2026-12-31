@@ -567,24 +567,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="kicker" style="color:#d4aa4a;">Boletín de la escuela</p>
       <p style="font-family:'Cinzel',serif;font-size:1.15rem;color:#fff;margin-bottom:.6rem;">Recibe la parashá y los nuevos estudios</p>
       <p style="font-size:.92em;color:rgba(255,255,255,.65);margin-bottom:1.2rem;">Ensayos, videos y el comentario semanal, directo a tu correo. Sin ruido.</p>
-      <!-- Formulario vía FormSubmit: cada suscripción llega a zoharlatinoamerica@gmail.com.
-           (La primera vez que alguien se suscriba, FormSubmit enviará un correo de activación
-           a ese Gmail — hay que hacer clic en "Activate" una sola vez.)
-           Cuando el boletín crezca, migrar a Brevo: crear formulario allí y reemplazar el action. -->
-      <form action="https://formsubmit.co/zoharlatinoamerica@gmail.com" method="POST" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;">
-        <input type="hidden" name="_subject" value="Nueva suscripción al boletín — zoharlatinoamerica.site">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://zoharlatinoamerica.site/?suscrito=1#newsletter">
-        <input type="email" name="email" required placeholder="tu@correo.com" style="flex:1;min-width:220px;padding:.85rem 1rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:rgba(255,255,255,.92);border:1px solid rgba(184,146,42,.5);border-radius:2px;color:#0e0b07;">
+      <!-- Formulario → backend propio (api.zoharlatinoamerica.site/boletin, SQLite en el VPS:
+           sólo correo y fecha). FormSubmit dejó de existir (NXDOMAIN, 2026-12-30).
+           Lista: backend/lista_boletin.sh. Privacidad: /acerca/#privacidad. -->
+      <form id="form-boletin" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;" novalidate>
+        <input type="email" name="correo" required autocomplete="email" placeholder="tu@correo.com" aria-label="Tu correo" style="flex:1;min-width:220px;padding:.85rem 1rem;font-family:'Source Sans 3',sans-serif;font-size:.9rem;background:rgba(255,255,255,.92);border:1px solid rgba(184,146,42,.5);border-radius:2px;color:#0e0b07;">
+        <input type="text" name="sitio" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
         <button type="submit" class="btn btn-oro" style="border:0;cursor:pointer;">Suscribirme</button>
       </form>
-      <p id="gracias-suscripcion" style="display:none;font-size:.85em;color:#d4aa4a;margin-top:.8rem;font-family:'Source Sans 3',sans-serif;">✓ ¡Gracias! Tu suscripción fue recibida.</p>
-      <p style="font-size:.75em;color:rgba(255,255,255,.4);margin-top:.8rem;font-family:'Source Sans 3',sans-serif;">También puedes unirte al grupo de estudio o escribirnos por WhatsApp.</p>
+      <p id="estado-boletin" role="status" aria-live="polite" style="display:none;font-size:.85em;color:#d4aa4a;margin-top:.8rem;font-family:'Source Sans 3',sans-serif;"></p>
+      <p style="font-size:.72em;color:rgba(255,255,255,.4);margin-top:.5rem;font-family:'Source Sans 3',sans-serif;">Sólo guardamos tu correo y la fecha. Para darte de baja, responde a cualquier boletín. <a href="/acerca/#privacidad" style="color:rgba(212,170,74,.7);">Privacidad</a></p>
       <script>
-        if (new URLSearchParams(location.search).get('suscrito') === '1') {
-          document.getElementById('gracias-suscripcion').style.display = 'block';
-        }
+      (function () {
+        var f = document.getElementById('form-boletin'), st = document.getElementById('estado-boletin');
+        var btn = f.querySelector('button');
+        function msg(t, err) { st.textContent = t; st.style.color = err ? '#e8a08a' : '#d4aa4a'; st.style.display = 'block'; }
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var correo = f.correo.value.trim();
+          if (!f.correo.checkValidity() || !correo) { msg('Escribe un correo válido.', true); f.correo.focus(); return; }
+          btn.disabled = true; btn.textContent = 'Enviando…';
+          fetch('https://api.zoharlatinoamerica.site/boletin', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ correo: correo, sitio: f.sitio.value })
+          }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+          }).then(function (x) {
+            if (x.ok) { msg('✓ ¡Gracias! Tu suscripción quedó registrada: recibirás la parashá cada semana.'); f.reset(); btn.textContent = 'Suscrito'; return; }
+            msg(typeof x.j.detail === 'string' ? x.j.detail : 'No pudimos registrar tu correo. Intenta de nuevo en un momento.', true);
+            btn.disabled = false; btn.textContent = 'Suscribirme';
+          }).catch(function () {
+            msg('No pudimos conectar con el servidor. Intenta más tarde o escríbenos por WhatsApp.', true);
+            btn.disabled = false; btn.textContent = 'Suscribirme';
+          });
+        });
+      })();
       </script>
+      <p style="font-size:.75em;color:rgba(255,255,255,.4);margin-top:.8rem;font-family:'Source Sans 3',sans-serif;">También puedes unirte al grupo de estudio o escribirnos por WhatsApp.</p>
     </div>
   </div>
 </section>

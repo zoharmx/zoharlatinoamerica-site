@@ -51,7 +51,7 @@ No es una aplicación — es un portal de captación estático que orquesta enla
 | Tipografía | Google Fonts (EB Garamond, Cinzel, Source Sans 3) | Única dependencia externa de render — carga vía `@import`, sin bloqueo crítico |
 | Hosting | Vercel (proyecto `zoharlatinoamerica-site`) | Deploy automático por push a `main`, CDN global, SSL automático |
 | DNS | Hostinger → registros `A`/`CNAME` apuntando a Vercel | Dominio comprado en Hostinger, hosting en Vercel — separación estándar dominio/hosting |
-| Captura de leads | FormSubmit (`formsubmit.co`) | Sin backend propio; POST directo a un servicio de terceros que reenvía por email |
+| Captura de leads | Backend propio (`api.zoharlatinoamerica.site/boletin`) | Desde 2026-12-30: FormSubmit desapareció (NXDOMAIN) y se perdían las suscripciones. SQLite en el VPS, sólo correo y fecha |
 | Analítica | Vercel Web Analytics (activo) + GA4 (preparado, sin ID) | Doble capa: una sin cookies/consentimiento (Vercel), otra con atribución de campaña por UTM (GA4) |
 | Video | Embed `youtube-nocookie.com`, no hosting propio | El archivo fuente (388MB) excede lo razonable para CDN estático; además el embed cuenta como vista del canal, alimentando el algoritmo que genera el tráfico |
 
@@ -72,13 +72,13 @@ Este portal es la **capa de distribución** de un ecosistema más grande documen
 
 - **Redirects temporales (307) vs permanentes (301)** — `/calendario` y `/zivug` son `permanent: false` (307) a propósito: apuntan a URLs de Vercel que van a cambiar cuando se complete la unificación de subdominios (ver `DESPLIEGUE.md`), y un 301 cachearía el destino viejo en navegadores/buscadores.
 - **Sin gestor de contenido ni CMS** — todo el contenido (ensayo, biblioteca) es HTML escrito a mano. Correcto para el volumen actual; si la biblioteca crece más allá de un índice curado (ver sección "Zohar en español propio" en `IDEAS.md`), este es el primer punto donde valdría la pena introducir un generador estático (Astro/Eleventy) sin perder el enfoque cero-build para el portal principal.
-- **Sin backend propio** — la única "escritura" que ocurre es el formulario de email, delegado por completo a FormSubmit. No hay base de datos, no hay autenticación, no hay superficie de ataque más allá de servir archivos estáticos.
+- **Escrituras fuera del portal** — el portal sigue siendo estático; las dos escrituras (comentarios de la parashá y boletín) van al backend del VPS (`api.zoharlatinoamerica.site`). Hasta 2026-12-30 el boletín dependía de FormSubmit: el dominio del tercero desapareció sin aviso y el formulario falló en silencio, la misma fragilidad del punto 1 de la sección 7.
 
 ## 6. Seguridad
 
 - Headers ya configurados en `vercel.json`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`.
 - No hay secretos, tokens ni API keys en este repositorio.
-- Sugerido (no implementado): `Content-Security-Policy` explícito. Las únicas fuentes externas activas son Google Fonts, `youtube-nocookie.com`, `formsubmit.co` y `/_vercel/insights/`, lo que hace una política restrictiva viable sin fricción.
+- Sugerido (no implementado): `Content-Security-Policy` explícito. Las únicas fuentes externas activas son Google Fonts, `youtube-nocookie.com`, `api.zoharlatinoamerica.site` y `/_vercel/insights/`, lo que hace una política restrictiva viable sin fricción.
 
 ## 7. Puntos de fragilidad conocidos
 

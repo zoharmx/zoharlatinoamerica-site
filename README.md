@@ -59,7 +59,7 @@ Push a `main` en GitHub también dispara el deploy automático (integración Git
 
 - **Vercel Web Analytics** — activo (`/_vercel/insights/script.js` en `index.html`).
 - **GA4** — snippet preparado en `index.html` pero **pendiente**: reemplaza `G-XXXXXXXXXX` con el ID real o elimina el bloque comentado.
-- **Captura de email** — formulario vía FormSubmit (`formsubmit.co`), sin backend propio.
+- **Captura de email** — formulario de la portada → `POST https://api.zoharlatinoamerica.site/boletin` (backend propio en el VPS, SQLite: sólo correo y fecha; `backend/app/engines/boletin.py`, despliegue `backend/desplegar_boletin.sh`, lista `backend/lista_boletin.sh`). Hasta 2026-12-30 usaba FormSubmit, cuyo dominio desapareció.
 
 ## Integraciones externas (no viven en este repo)
 
