@@ -17,6 +17,7 @@ Datos clave, verificables:
 - [Portal](https://zoharlatinoamerica.site/): la película, el día hebreo de hoy, las herramientas y la escuela
 - [Parashá de la semana](https://zoharlatinoamerica.site/parasha/): siempre redirige a la entrega vigente
 - [Archivo de parashiot](https://zoharlatinoamerica.site/parasha/archivo/): todas las entregas, cada una con URL permanente
+- [Para comprender](https://zoharlatinoamerica.site/para-comprender/): serie de los martes, desde el 31-dic-2026; lo oculto en las fuentes hebreas (magia, demonología, astrología, sueños, el Gólem) leído en sus textos originales, con la regla de Sanedrín 68a: estudiar para comprender y enseñar, no para practicar
 - [Metodología](https://zoharlatinoamerica.site/metodologia/): universo de 6.004 años, reglas del calendario, asignación de parashiot, verificación, y los datos y scripts de cada entrega
 - [Ensayo «Sefarad como Pardés Invertido»](https://zoharlatinoamerica.site/ensayo/): 14 capítulos, 17 de junio de 2026 (2 de Tamuz 5786); artículo fuente del documental «SEFARAD – La Última Generación» (https://youtu.be/pfRQjh97G7o)
 - [Biblioteca cabalística](https://zoharlatinoamerica.site/biblioteca/): guía de lectura del Zohar en español y acceso a las fuentes

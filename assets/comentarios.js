@@ -1,7 +1,7 @@
 /*
  * Comentarios públicos de cada parashá.
  *
- * Cada página /parasha/<slug>/ lleva:
+ * Cada página /parasha/<slug>/ y /para-comprender/<slug>/ lleva:
  *   <section id="comentarios" class="comentarios">…</section>
  *   <script src="/assets/comentarios.js" defer></script>
  *
@@ -15,7 +15,7 @@
   "use strict";
 
   var API = "https://api.zoharlatinoamerica.site/comentarios/";
-  var m = location.pathname.match(/^\/parasha\/([a-z]+(?:-[a-z]+)*-5[0-9]{3})\/?/);
+  var m = location.pathname.match(/^\/(?:parasha|para-comprender)\/([a-z]+(?:-[a-z]+)*-5[0-9]{3})\/?/);
   var raiz = document.getElementById("comentarios");
   if (!m || !raiz) return;
   var slug = m[1];
